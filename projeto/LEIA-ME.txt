@@ -1,0 +1,121 @@
+RUSH POE 1 - COMO GERAR O PROGRAMA (.exe)
+
+1. Instale o Node.js em https://nodejs.org (de preferencia a versao LTS).
+2. Extraia esta pasta FORA do OneDrive (ex.: C:\Rush POE).
+3. De dois cliques em GERAR_EXE.bat e espere terminar.
+4. O programa fica em dist\Rush PoE 1-win32-x64\Rush PoE 1.exe
+   - Atalho: botao direito no .exe > Enviar para > Area de trabalho.
+   - Nao tire o .exe de dentro da pasta dele.
+
+NOVIDADES DA VERSAO 2.3
+- Atualizacao automatica pelo GitHub (Astaroth213/rush-poe1): ao abrir, e a cada
+  6 horas, o programa procura uma versao nova e instala sozinho. Aparece um aviso
+  verde com o botao "Recarregar agora". Tambem ha o botao "Procurar atualizacao".
+- Rota detalhada por area no overlay e na aba Rota (versao 2.2).
+- Chefes marcados sozinhos e tabela de precos no Craft (versao 2.1).
+
+NOVIDADES DA VERSAO 2.0
+- Funciona com o jogo em qualquer idioma: a rota agora usa o codigo de cada area
+  que o jogo grava no log (igual em todos os idiomas). Tambem acabou a confusao
+  entre areas de mesmo nome (ex.: Twilight Strand dos atos 1 e 6, Lunaris Temple
+  niveis 1 e 2). Com o jogo em portugues, voltar para uma area ja aberta pode
+  so atualizar quando voce entrar na proxima area nova.
+- Perfis por personagem: checklist, cronometro, build, itens e craft ficam
+  separados por personagem. O programa troca sozinho quando voce entra com
+  outro personagem. Tambem da para criar e trocar perfil no fim da pagina.
+- Atualizar sem gerar o .exe de novo:
+  * "Atualizar dados agora": baixa gemas, atributos, bancada, essencias e areas
+    da liga atual (Path of Building Community e Exile Leveling).
+  * "Instalar atualizacao (.html)": para as proximas versoes do programa, basta
+    escolher o arquivo Rush_PoE1.html novo. Nao precisa rodar o GERAR_EXE.bat.
+  * "Voltar a versao original" desfaz uma atualizacao instalada.
+  ESTA versao 2.0 ainda precisa ser gerada uma vez com o GERAR_EXE.bat.
+
+NOVIDADES DA VERSAO 1.9
+- Comparador de upgrade: com a leitura automatica ligada, aperte Ctrl+C sobre um
+  item que caiu. Se o slot estiver vazio, ele vira o item equipado; se nao, o
+  overlay mostra na hora se e melhor ou pior (DPS da arma, vida, resistencias,
+  velocidade, links, nivel de gema) e avisa se voce ainda nao tem nivel para usar.
+  Na aba Itens, o botao "Equipei este" troca o item registrado.
+- Regex para o vendedor: a aba Itens gera buscas prontas (links nas cores das
+  suas gemas, botas com velocidade, armas para a sua gema, vida e resistencias).
+  Copie e cole na caixa de busca do vendedor. Na cidade, o overlay tem o botao
+  "Regex", que copia a busca combinada.
+
+NOVIDADES DA VERSAO 1.8
+- Nova aba Craft: escolha o tipo de item, a base, o nivel do item (ilvl)
+  e os atributos que voce quer. O programa mostra:
+  * um caminho sugerido (passo a passo);
+  * todos os metodos, do mais barato para o mais caro: receita de vendedor,
+    bancada de criacao (com onde a receita e liberada), Orb of Alteration,
+    essencias, Chaos Orb e trade;
+  * a chance estimada de cada metodo (ex.: ~58 alteracoes), calculada com os
+    pesos de sorteio do jogo (dados do Path of Building).
+  Fosseis, Harvest e itens com influencia ficam de fora.
+
+NOVIDADES DA VERSAO 1.7
+- Nova aba Itens: le os seus equipamentos e sugere o que melhorar.
+  * No jogo, passe o mouse sobre um item equipado e aperte Ctrl+C.
+    Com "Ler automaticamente" ligado, o item entra sozinho no programa
+    (ele so observa a area de transferencia; nao aperta teclas).
+    Tambem da para colar o texto do item manualmente.
+  * Sugestoes conforme a sua gema principal: links e cores dos soquetes,
+    arma (ataque, magia ou lacaios), botas com velocidade, resistencias e vida.
+  * Cada sugestao diz o que procurar e como conseguir: receita de vendedor,
+    receita da bancada (com a area e o ato onde ela e liberada) ou vendedor/drop.
+  * Se a build do PoB tiver itens, mostra o que o item da build tem e o seu nao
+    (reimporte a build para carregar os itens).
+
+NOVIDADES DA VERSAO 1.6
+- Receitas de vendedor: botas com velocidade, arma elemental e arma de magia.
+  Na cidade (atos 1 a 3) o programa lembra das botas ate voce marcar que ja tem.
+- Resistencias: digite os valores da ficha (tecla C) e veja como ficam depois do
+  proximo Kitava. Perto do chefe, o overlay avisa se alguma vai ficar baixa.
+- Cronometro: comeca sozinho no Twilight Strand do Ato 1, marca cada ato pelo log
+  e termina em Karui Shores. Guarda o seu recorde por ato e o total.
+- Backup: botoes "Exportar backup" e "Importar backup" no fim da pagina
+  (salva rota, checklist, build, gema principal e recordes num arquivo .json).
+
+NOVIDADES DA VERSAO 1.5
+- Lista com todas as 835 gemas da temporada atual (3.30), incluindo
+  transfiguradas (ex.: Cyclone of Tumult), Vaal, Awakened e excepcionais.
+  Para cada uma, o programa explica como conseguir: gema base + Divine Font
+  (transfiguradas), drop ou Vaal Orb (Vaal), fim do jogo (Awakened/excepcionais).
+  Dados: Path of Building Community, licenca MIT
+  (veja LICENCA-dados-path-of-building.txt).
+
+NOVIDADES DA VERSAO 1.4
+- Minha gema principal: na aba Build, escolha a gema que voce esta usando agora
+  (mesmo uma gema do fim do jogo). O programa lista os suportes (da build
+  importada e/ou escolhidos por voce), onde pegar cada um, se e gratis ou
+  comprado, em que ato e a partir de que nivel da para usar.
+  Na cidade certa, o overlay avisa quais suportes pegar ali.
+
+NOVIDADES DA VERSAO 1.3
+- Aviso de nivel de area: mostra quanto de XP voce esta ganhando (XP 100% = ideal)
+  e avisa se esta acima (corra) ou abaixo (mate mais) do nivel da area.
+- Onde pegar cada gema: na aba Build, lista todas as gemas da build com a missao
+  (gratis) ou o vendedor de cada uma para a sua classe. Na cidade certa, o overlay
+  e a barra avisam o que pegar ali.
+  Dados de gemas: projeto Exile Leveling (HeartofPhos), licenca MIT
+  (veja LICENCA-dados-gemas.txt).
+
+NOVIDADES DA VERSAO 1.2
+- Rota automatica: o programa le o arquivo Client.txt do jogo (somente leitura)
+  e avanca o passo sozinho quando voce entra numa area. O nivel do personagem
+  tambem e atualizado sozinho na aba Build.
+  * O jogo precisa estar em INGLES (os nomes das areas vem do log em ingles).
+  * Se ele nao achar o Client.txt sozinho, clique em "Escolher Client.txt"
+    e abra a pasta logs dentro da pasta de instalacao do Path of Exile.
+- Overlay: janela pequena sempre por cima do jogo com o passo atual e o proximo.
+  * No jogo, use o modo de tela "Windowed Fullscreen" (tela cheia em janela).
+    No modo "Fullscreen" exclusivo o overlay nao aparece por cima.
+  * Arraste pela barra de cima para mover; arraste a borda para redimensionar.
+
+ATALHOS (funcionam com o jogo aberto; nao enviam nada para o jogo)
+  Ctrl + Shift + O ......... abre/fecha o overlay
+  Ctrl + Shift + Seta dir. . proximo passo
+  Ctrl + Shift + Seta esq. . passo anterior
+
+Aviso do Windows: na primeira vez pode aparecer "O Windows protegeu o computador".
+Clique em "Mais informacoes" > "Executar assim mesmo".
