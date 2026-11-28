@@ -1,10 +1,10 @@
 {
-  "version": "2.3.0",
+  "version": "2.4.0",
   "data": "2026-11-28",
   "notas": [
-    "Atualização automática pelo GitHub",
-    "Rota detalhada por área no overlay e na aba Rota",
-    "Chefes marcados sozinhos e preços no Craft"
+    "Árvore de passivas desenhada na aba Build, com os próximos pontos para o seu nível",
+    "Comparador considera crítico, velocidade e arma de duas mãos contra uma mão + escudo",
+    "Aviso de matar tudo ou correr, conforme o nível recomendado do próximo chefe"
   ],
   "exe_minimo": ""
 }
