@@ -15,9 +15,13 @@ echo  [1/3] Baixando as ferramentas...
 call npm install
 if errorlevel 1 goto erro
 echo.
-echo  [2/3] Garantindo que o Electron esta baixado...
-call npx electron-packager . "Rush PoE 1" --platform=win32 --arch=x64 --out=dist --overwrite --icon=icon.ico --ignore=^/dist --ignore=GERAR_EXE --ignore=LEIA-ME --ignore=montar >nul 2>nul
+for /f "tokens=1 delims=v." %%v in ('node -v') do set NODEMAJ=%%v
+if exist "%LOCALAPPDATA%\electron\Cache" if %NODEMAJ% GEQ 23 goto montar
+echo  [2/3] Baixando o Electron (so na primeira vez, pode levar alguns minutos)...
+echo        Nao clique dentro desta janela: isso pausa o processo.
+call npx electron-packager . "Rush PoE 1" --platform=win32 --arch=x64 --out=dist --overwrite --icon=icon.ico --ignore=^/dist --ignore=GERAR_EXE --ignore=LEIA-ME --ignore=montar
 if exist "dist\Rush PoE 1-win32-x64\Rush PoE 1.exe" goto pronto
+:montar
 echo.
 echo  [3/3] Montando o programa pelo Windows...
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0montar.ps1"
