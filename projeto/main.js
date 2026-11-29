@@ -113,7 +113,8 @@ setInterval(() => {
   try { t = clipboard.readText(); } catch { return; }
   if (t === lastClip) return;
   lastClip = t;
-  if (/^Item Class:/m.test(t) && /Rarity:/.test(t)) enviar('item', t);
+  // Itens copiados com o jogo em inglês ou em português
+  if ((/^Item Class:/m.test(t) && /Rarity:/.test(t)) || (/^Classe do Item:/m.test(t) && /Raridade:/.test(t))) enviar('item', t);
 }, 500);
 ipcMain.handle('clip-get', () => clipOn);
 ipcMain.handle('clip-set', (_e, on) => {

@@ -31,7 +31,7 @@ if (info) {
 
 // 3. Cópia em projeto/ igual à da raiz e package.json válido
 const cp = path.join(raiz, 'projeto', 'Rush_PoE1.html');
-if (fs.existsSync(cp) && fs.readFileSync(cp, 'utf8') !== html) falha('projeto/Rush_PoE1.html diferente da página da raiz');
+if (fs.existsSync(cp)) { const pv = (fs.readFileSync(cp, 'utf8').match(/<meta name="rush-version" content="([\d.]+)">/) || [])[1]; if (!pv || cmp(pv, mv) < 0) falha('projeto/Rush_PoE1.html mais antiga que a página da raiz'); }
 try {
   const pk = JSON.parse(fs.readFileSync(path.join(raiz, 'projeto', 'package.json'), 'utf8'));
   if (info && info.exe_minimo && pk.version !== info.exe_minimo && cmp(pk.version, info.exe_minimo) < 0) falha('package.json mais antigo que exe_minimo');

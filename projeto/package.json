@@ -1,7 +1,7 @@
 {
   "name": "rush-poe1",
   "productName": "Rush PoE 1",
-  "version": "2.5.2",
+  "version": "2.8.0",
   "description": "Guia de rush da campanha do Path of Exile 1",
   "main": "main.js",
   "scripts": {
