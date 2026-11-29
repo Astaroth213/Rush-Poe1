@@ -1,13 +1,10 @@
 name: Preços do mercado
 
+# Uma coleta a cada 3 horas (o poe.ninja atualiza o PoE 1 a cada ~15 min; não precisa mais que isso).
 on:
   schedule:
     - cron: '23 */3 * * *'
   workflow_dispatch:
-    inputs:
-      debug:
-        description: 'Mostrar a estrutura das respostas (1) sem gravar'
-        default: '0'
 
 permissions:
   contents: write
@@ -24,7 +21,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Pegar a coleta anterior (para ETag)
+        run: |
+          mkdir -p /tmp/ant /tmp/out
+          if git fetch -q origin precos 2>/dev/null; then
+            git show origin/precos:precos.json > /tmp/ant/precos.json 2>/dev/null || true
+            git show origin/precos:precos-cache.json > /tmp/ant/precos-cache.json 2>/dev/null || true
+          fi
       - name: Baixar preços do poe.ninja
+        run: node servidor/precos.js /tmp/out/precos.json /tmp/ant/precos.json
+      - name: Publicar no ramo "precos"
         env:
-          DEBUG: ${{ github.event.inputs.debug || '0' }}
-        run: node servidor/precos.js
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/out
+          git init -q -b precos
+          git add precos.json precos-cache.json
+          git -c user.name="rush-poe1-precos" -c user.email="actions@users.noreply.github.com" commit -q -m "Preços $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" precos

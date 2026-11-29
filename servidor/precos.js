@@ -1,38 +1,77 @@
-// Baixa os preços do poe.ninja UMA vez (rodado pelo GitHub a cada 3 horas) e grava um arquivo
-// compacto. O programa lê esse arquivo do GitHub: o poe.ninja nunca recebe consultas dos usuários.
-// Regras do poe.ninja (poe.ninja/docs/api): identificação com contato, respeitar o cache, pouco volume.
+// Coletor de preços do Rush PoE 1.
+// Roda só no GitHub (a cada 3 horas): faz poucas consultas ao poe.ninja, uma por categoria, com
+// pausa entre elas, identificação com contato e ETag (If-None-Match). Grava um arquivo compacto
+// que o programa baixa do GitHub; os computadores dos usuários nunca consultam o poe.ninja.
+// Regras seguidas: https://poe.ninja/docs/api (somente endpoints de economia).
 const fs = require('fs');
 const UA = 'RushPoE1/1.0 (contato: https://github.com/Astaroth213/Rush-Poe1)';
 const BASE = 'https://poe.ninja/poe1/api/economy/';
-const DEBUG = process.env.DEBUG === '1';
+const OUT = process.argv[2] || 'precos.json';
+const PREV = process.argv[3];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function get(path) {
-  const r = await fetch(BASE + path, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
+let prev = null;
+try { if (PREV && fs.existsSync(PREV)) prev = JSON.parse(fs.readFileSync(PREV, 'utf8')); const c = PREV && PREV.replace(/\.json$/, '-cache.json'); if (prev && c && fs.existsSync(c)) Object.assign(prev, JSON.parse(fs.readFileSync(c, 'utf8'))); } catch { prev = null; }
+const etags = {}, raw = {};
+let pedidos = 0, iguais = 0;
+async function get(path, key) {
+  const h = { 'User-Agent': UA, Accept: 'application/json' };
+  const old = prev && prev.etag && prev.etag[key];
+  if (old && prev.raw && prev.raw[key]) h['If-None-Match'] = old;
+  pedidos++;
+  const r = await fetch(BASE + path, { headers: h });
+  if (r.status === 304) { iguais++; etags[key] = old; return prev.raw[key]; }
+  if (r.status === 429) throw new Error('poe.ninja pediu para esperar (429); paro aqui');
   if (!r.ok) throw new Error(path + ' -> HTTP ' + r.status);
+  const e = r.headers.get('etag'); if (e) etags[key] = e;
   return r.json();
 }
-const show = (t, o) => console.log('### ' + t + '\n' + JSON.stringify(o, null, 1).slice(0, 2500));
+const r1 = (x) => Math.round(x * 100) / 100;
 (async () => {
-  const lg = await get('leagues');
-  show('leagues', lg);
-  const list = Array.isArray(lg) ? lg : lg.leagues || lg.items || [];
-  const first = list[0] || {};
-  const league = typeof first === 'string' ? first : first.name || first.id || first.displayName;
-  console.log('LIGA', league);
-  const EX = ['Currency', 'Fragment', 'Essence', 'Fossil', 'Scarab', 'Oil', 'DivinationCard'];
-  const ST = ['UniqueWeapon', 'UniqueArmour', 'UniqueAccessory', 'UniqueFlask', 'UniqueJewel', 'SkillGem', 'DivinationCard'];
-  for (const t of EX) {
-    await sleep(2500);
-    try { const d = await get('exchange/current/overview?league=' + encodeURIComponent(league) + '&type=' + t);
-      const ls = d.lines || d.items || [];
-      console.log('EX', t, 'keys', Object.keys(d), 'n', ls.length); if (DEBUG && t === 'Currency') { show('EX Currency top', Object.fromEntries(Object.entries(d).map(([k, v]) => [k, Array.isArray(v) ? v.slice(0, 2) : v]))); }
-    } catch (e) { console.log('EX', t, 'ERRO', e.message); }
+  const lg = await get('leagues', 'leagues');
+  const ligas = (Array.isArray(lg) ? lg : []).map((l) => l.id || l.name).filter(Boolean);
+  const liga = ligas[0];
+  if (!liga) throw new Error('lista de ligas vazia');
+  const out = { liga, ligas, data: new Date().toISOString(), div: 0, cat: {}, gemas: [], unicos: [], fonte: 'poe.ninja' };
+  const EX = [['Currency', 'Moedas'], ['Fragment', 'Fragmentos'], ['Essence', 'Essências'], ['Fossil', 'Fósseis'], ['Resonator', 'Ressonadores'], ['Oil', 'Óleos'], ['Scarab', 'Escaravelhos'], ['DeliriumOrb', 'Orbes de Delírio'], ['Omen', 'Presságios'], ['DivinationCard', 'Cartas de adivinhação']];
+  for (const [t] of EX) {
+    await sleep(3000);
+    try {
+      const d = await get('exchange/current/overview?league=' + encodeURIComponent(liga) + '&type=' + t, 'ex_' + t);
+      raw['ex_' + t] = d;
+      const names = {}; (d.items || (d.core && d.core.items) || []).forEach((i) => { names[i.id] = i.name; });
+      if (d.core && d.core.items) d.core.items.forEach((i) => { names[i.id] = i.name; });
+      if (t === 'Currency' && d.core && d.core.rates && d.core.rates.divine) out.div = r1(1 / d.core.rates.divine);
+      out.cat[t] = (d.lines || []).filter((l) => names[l.id] && l.primaryValue > 0)
+        .map((l) => [names[l.id], r1(l.primaryValue), l.sparkline && l.sparkline.totalChange != null ? Math.round(l.sparkline.totalChange) : null]);
+      console.log('ok', t, out.cat[t].length);
+    } catch (e) { console.log('falhou', t, e.message); if (/429/.test(e.message)) break; }
   }
+  const ST = ['UniqueWeapon', 'UniqueArmour', 'UniqueAccessory', 'UniqueFlask', 'UniqueJewel', 'SkillGem'];
   for (const t of ST) {
-    await sleep(2500);
-    try { const d = await get('stash/current/item/overview?league=' + encodeURIComponent(league) + '&type=' + t);
-      const ls = d.lines || d.items || [];
-      console.log('ST', t, 'keys', Object.keys(d), 'n', ls.length); if (DEBUG && (t === 'UniqueArmour' || t === 'SkillGem')) show('ST ' + t + ' top', Object.fromEntries(Object.entries(d).map(([k, v]) => [k, Array.isArray(v) ? v.slice(0, 2) : v])));
-    } catch (e) { console.log('ST', t, 'ERRO', e.message); }
+    await sleep(3000);
+    try {
+      const d = await get('stash/current/item/overview?league=' + encodeURIComponent(liga) + '&type=' + t, 'st_' + t);
+      raw['st_' + t] = d;
+      const L = d.lines || [];
+      if (t === 'SkillGem') {
+        const g = {};
+        L.forEach((l) => { if (l.corrupted || !l.name || !(l.chaosValue > 0)) return; const x = g[l.name] || (g[l.name] = [l.name, Infinity, null]);
+          x[1] = Math.min(x[1], l.chaosValue); if (l.gemLevel === 20 && l.gemQuality === 20) x[2] = r1(l.chaosValue); });
+        out.gemas = Object.values(g).map((x) => [x[0], r1(x[1]), x[2]]);
+      } else {
+        const u = {};
+        L.forEach((l) => { if (!l.name || !(l.chaosValue > 0) || (l.links && l.links >= 5)) return; const k = l.name;
+          if (!u[k] || l.chaosValue < u[k][2]) u[k] = [l.name, l.baseType || '', r1(l.chaosValue), l.sparkLine && l.sparkLine.totalChange != null ? Math.round(l.sparkLine.totalChange) : null, (l.listingCount || l.count || 0) < 5 ? 1 : 0, t]; });
+        out.unicos.push(...Object.values(u));
+      }
+      console.log('ok', t, L.length);
+    } catch (e) { console.log('falhou', t, e.message); if (/429/.test(e.message)) break; }
   }
-})().catch((e) => { console.log('ERRO GERAL', e.message); process.exit(1); });
+  if (!out.div && prev) out.div = prev.div;
+  const total = Object.values(out.cat).reduce((n, a) => n + a.length, 0) + out.gemas.length + out.unicos.length;
+  if (total < 200) throw new Error('poucos preços (' + total + '); mantenho o arquivo anterior');
+  fs.writeFileSync(OUT, JSON.stringify(out));
+  // ETags e respostas guardadas à parte, só para a próxima coleta (o programa não baixa este arquivo)
+  fs.writeFileSync(OUT.replace(/\.json$/, '-cache.json'), JSON.stringify({ etag: etags, raw }));
+  console.log('Liga', liga, '| itens', total, '| consultas', pedidos, '| sem mudança (304)', iguais, '| 1 divine =', out.div, 'chaos');
+})().catch((e) => { console.log('ERRO', e.message); process.exit(1); });
