@@ -1,10 +1,10 @@
 {
-  "version": "2.6.1",
+  "version": "2.7.0",
   "data": "2026-11-28",
   "notas": [
-    "Corrigido: a build pulava para a fase de mapas (Early Maps) durante a campanha",
-    "Com o log ligado, a fase segue o ato da rota; mapas só depois de chegar em Karui Shores",
-    "O aviso de nova fase some sozinho se a fase voltar"
+    "Ajustes › Idioma: nomes de gemas, suportes e áreas em português (como no jogo), em inglês ou nos dois",
+    "Buscas (regex) do vendedor também em português",
+    "Dá para digitar o nome da gema em português na gema principal e nos suportes"
   ],
   "exe_minimo": "2.5.1"
 }

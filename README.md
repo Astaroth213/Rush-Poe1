@@ -53,6 +53,7 @@ Só se tudo passar, o GitHub copia o `main` para o ramo `liberado`. O programa (
 
 - Gemas, atributos, bases, essências e bancada: [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding), licença MIT.
 - Recompensas de missões, áreas e rota detalhada: [Exile Leveling](https://github.com/HeartofPhos/exile-leveling), licença MIT.
+- Nomes em português de gemas, suportes e áreas: dados do jogo exportados pelo [RePoE](https://github.com/repoe-fork/repoe-fork.github.io).
 - Path of Exile é marca da Grinding Gear Games. Este projeto não é oficial.
 
 O programa não envia teclas para o jogo, não lê a memória do jogo e não altera arquivos do jogo: só lê o `Client.txt` e a área de transferência (quando você aperta Ctrl+C sobre um item).
