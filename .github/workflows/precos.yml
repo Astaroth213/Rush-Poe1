@@ -1,0 +1,30 @@
+name: Preços do mercado
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      debug:
+        description: 'Mostrar a estrutura das respostas (1) sem gravar'
+        default: '0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: precos
+  cancel-in-progress: false
+
+jobs:
+  precos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Baixar preços do poe.ninja
+        env:
+          DEBUG: ${{ github.event.inputs.debug || '0' }}
+        run: node servidor/precos.js
