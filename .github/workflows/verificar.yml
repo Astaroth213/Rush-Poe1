@@ -1,0 +1,38 @@
+name: Verificar atualização
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Baixar dados do Exile Leveling (nomes das áreas)
+        run: git clone --depth 1 https://github.com/HeartofPhos/exile-leveling.git /tmp/el
+
+      - name: Verificar página, versão e rota
+        run: node testes/verificar.js /tmp/el/common/data
+
+      - name: Verificar sintaxe do programa
+        run: |
+          node --check projeto/main.js
+          node --check projeto/preload.js
+          node --check projeto/updater.js
+
+      - name: Liberar para o programa
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: git push origin HEAD:refs/heads/liberado --force

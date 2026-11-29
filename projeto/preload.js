@@ -20,5 +20,8 @@ contextBridge.exposeInMainWorld('poeApp', {
   resetPage: () => ipcRenderer.invoke('reset-page'),
   pageCustom: () => ipcRenderer.sendSync('page-custom'),
   checkUpdate: () => ipcRenderer.invoke('check-update'),
-  onPageUpdated: (cb) => ipcRenderer.on('page-updated', (_e, d) => cb(d))
+  onPageUpdated: (cb) => ipcRenderer.on('page-updated', (_e, d) => cb(d)),
+  overlayOpts: (o) => ipcRenderer.invoke('overlay-opts', o),
+  overlayGet: () => ipcRenderer.invoke('overlay-get'),
+  onOvCt: (cb) => ipcRenderer.on('ov-ct', (_e, v) => cb(v))
 });

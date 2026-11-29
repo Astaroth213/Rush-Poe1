@@ -6,6 +6,8 @@ Assistente de leveling para a campanha do **Path of Exile 1** (Atos 1 a 10).
 - Leitura do log do jogo (Client.txt, somente leitura) para avançar a rota sozinha
 - Build do Path of Building, gema principal, onde pegar cada gema
 - Análise de itens, comparador de upgrade, regex para vendedor e planejador de craft
+- Aviso de troca de fase da build e ascendência por labirinto
+- Overlay configurável (fonte, seções, transparência, clique atravessando)
 - Cronômetro por ato, resistências, perfis por personagem
 
 ## Como instalar
@@ -17,6 +19,25 @@ Assistente de leveling para a campanha do **Path of Exile 1** (Atos 1 a 10).
 
 Depois disso, o programa se atualiza sozinho a partir deste repositório: ao abrir ele confere o arquivo `versao.json` e, se houver versão nova, baixa o `Rush_PoE1.html`.
 
+## Verificação automática
+
+Cada envio para o ramo `main` passa pelo GitHub Actions (`.github/workflows/verificar.yml`), que roda `testes/verificar.js`:
+
+- a página abre, tem o título certo e o script não tem erro de sintaxe;
+- a versão do `versao.json` é a mesma da página;
+- a rota tem os 10 atos, os mapas e as 12 provações;
+- todos os nomes de área existem nos dados do Exile Leveling.
+
+Só se tudo passar, o GitHub copia o `main` para o ramo `liberado`. O programa (a partir da versão 2.5) baixa as atualizações desse ramo, então um erro nunca chega até ele.
+
+## Atalhos
+
+| Atalho | O que faz |
+|---|---|
+| Ctrl+Shift+O | Abre e fecha o overlay |
+| Ctrl+Shift+→ / ← | Próximo / anterior passo |
+| Ctrl+Shift+T | Liga e desliga o clique atravessando o overlay |
+
 ## Arquivos
 
 | Arquivo | Para que serve |
@@ -24,6 +45,7 @@ Depois disso, o programa se atualiza sozinho a partir deste repositório: ao abr
 | `Rush_PoE1.html` | A página do programa (é o que a atualização automática baixa) |
 | `versao.json` | Número da versão mais nova e o que mudou |
 | `projeto/` | Arquivos para gerar o `.exe` (Electron) |
+| `testes/` | Verificação automática usada pelo GitHub |
 | `licencas/` | Licenças dos dados usados |
 
 ## Dados de terceiros

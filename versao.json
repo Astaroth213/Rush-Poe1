@@ -1,10 +1,12 @@
 {
-  "version": "2.4.0",
+  "version": "2.5.0",
   "data": "2026-11-28",
   "notas": [
-    "Árvore de passivas desenhada na aba Build, com os próximos pontos para o seu nível",
-    "Comparador considera crítico, velocidade e arma de duas mãos contra uma mão + escudo",
-    "Aviso de matar tudo ou correr, conforme o nível recomendado do próximo chefe"
+    "Aviso de troca de fase da build, com o que sai e entra na árvore e nas gemas",
+    "Ascendência: os 2 pontos de cada labirinto, com lembrete no overlay",
+    "Overlay configurável: fonte, seções, transparência e clique atravessando (Ctrl+Shift+T)",
+    "Tela de novidades com o histórico das versões",
+    "Cada atualização passa por uma verificação automática no GitHub antes de chegar ao programa"
   ],
-  "exe_minimo": ""
+  "exe_minimo": "2.5.0"
 }

@@ -155,11 +155,15 @@ ipcMain.handle('install-page', async () => {
   return { ok: true };
 });
 /* ---------- Atualização automática pelo GitHub (Astaroth213/rush-poe1) ---------- */
-const REPO_RAW = 'https://raw.githubusercontent.com/Astaroth213/rush-poe1/main/';
+// O programa baixa do ramo "liberado", que o GitHub só atualiza depois que a verificação automática passa.
+const REPO_BASE = 'https://raw.githubusercontent.com/Astaroth213/rush-poe1/';
+let REPO_RAW = REPO_BASE + 'liberado/';
 let ultimaVerificacao = null;
 async function procurarAtualizacao(manual) {
   try {
-    const r = await net.fetch(REPO_RAW + 'versao.json?t=' + Date.now(), { cache: 'no-store' });
+    let r = await net.fetch(REPO_BASE + 'liberado/versao.json?t=' + Date.now(), { cache: 'no-store' });
+    REPO_RAW = REPO_BASE + 'liberado/';
+    if (r.status === 404) { r = await net.fetch(REPO_BASE + 'main/versao.json?t=' + Date.now(), { cache: 'no-store' }); REPO_RAW = REPO_BASE + 'main/'; }
     if (!r.ok) throw new Error('http ' + r.status);
     const info = await r.json();
     const remota = String(info.version || '').split('.').map(Number);
@@ -196,13 +200,26 @@ function alternarOverlay() {
     webPreferences: { contextIsolation: true, nodeIntegration: false, preload: path.join(__dirname, 'preload.js'), backgroundThrottling: false }
   });
   overlay.setAlwaysOnTop(true, 'screen-saver');
-  overlay.setOpacity(0.92);
+  aplicarOv();
   overlay.loadFile(paginaAtual(), { hash: 'overlay' });
   const guardar = () => { if (overlay && !overlay.isDestroyed()) { cfg.ov = overlay.getBounds(); saveCfg(); } };
   overlay.on('moved', guardar);
   overlay.on('resized', guardar);
   overlay.on('closed', () => { overlay = null; });
 }
+function aplicarOv() {
+  if (!overlay || overlay.isDestroyed()) return;
+  const op = typeof cfg.ovOp === 'number' ? Math.min(1, Math.max(0.3, cfg.ovOp)) : 0.92;
+  overlay.setOpacity(op);
+  overlay.setIgnoreMouseEvents(!!cfg.ovCt, { forward: true });
+}
+ipcMain.handle('overlay-opts', (_e, o) => {
+  if (o && typeof o.op === 'number') cfg.ovOp = o.op;
+  if (o && typeof o.ct === 'boolean') cfg.ovCt = o.ct;
+  saveCfg(); aplicarOv(); return { op: cfg.ovOp, ct: !!cfg.ovCt };
+});
+ipcMain.handle('overlay-get', () => ({ op: typeof cfg.ovOp === 'number' ? cfg.ovOp : 0.92, ct: !!cfg.ovCt }));
+function alternarClique() { cfg.ovCt = !cfg.ovCt; saveCfg(); aplicarOv(); enviar('ov-ct', cfg.ovCt); }
 ipcMain.handle('toggle-overlay', () => alternarOverlay());
 ipcMain.handle('cmd', (_e, c) => enviar('cmd', c));
 
@@ -236,6 +253,7 @@ app.whenReady().then(() => {
   globalShortcut.register('Control+Shift+Right', () => enviar('cmd', 'next'));
   globalShortcut.register('Control+Shift+Left', () => enviar('cmd', 'prev'));
   globalShortcut.register('Control+Shift+O', () => alternarOverlay());
+  globalShortcut.register('Control+Shift+T', () => alternarClique());
 });
 app.on('will-quit', () => globalShortcut.unregisterAll());
 app.on('window-all-closed', () => app.quit());

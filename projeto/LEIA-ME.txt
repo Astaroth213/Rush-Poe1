@@ -116,6 +116,8 @@ ATALHOS (funcionam com o jogo aberto; nao enviam nada para o jogo)
   Ctrl + Shift + O ......... abre/fecha o overlay
   Ctrl + Shift + Seta dir. . proximo passo
   Ctrl + Shift + Seta esq. . passo anterior
+  Ctrl + Shift + T ......... liga/desliga o clique atravessando o overlay
+                             (com ele ligado, o mouse passa direto para o jogo)
 
 Aviso do Windows: na primeira vez pode aparecer "O Windows protegeu o computador".
 Clique em "Mais informacoes" > "Executar assim mesmo".
