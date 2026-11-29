@@ -27,6 +27,11 @@ jobs:
       - name: Verificar página, versão e rota
         run: node testes/verificar.js /tmp/el/common/data
 
+      - name: Abrir a página num Chrome de verdade
+        run: |
+          npm install --no-save --no-audit --no-fund puppeteer-core@23
+          node testes/abrir.js "$(which google-chrome || which chromium)"
+
       - name: Verificar sintaxe do programa
         run: |
           node --check projeto/main.js

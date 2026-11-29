@@ -39,7 +39,7 @@ try {
 function cmp(a, b) { a = a.split('.').map(Number); b = b.split('.').map(Number); for (let i = 0; i < 3; i++) if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) - (b[i] || 0); return 0; }
 
 // 4. Rota: dados embutidos e nomes das áreas
-const s = scripts[0] || '';
+const s = scripts.find((x) => x.includes('const A=[')) || '';
 let A = null;
 try { A = eval(s.slice(s.indexOf('const A=[') + 8, s.indexOf('];\nconst COL=') + 1)); } catch (e) { falha('não consegui ler a rota (const A): ' + e.message); }
 if (A) {
