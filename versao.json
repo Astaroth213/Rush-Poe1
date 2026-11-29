@@ -1,9 +1,12 @@
 {
-  "version": "2.9.2",
+  "version": "2.10.0",
   "data": "2026-11-28",
   "notas": [
-    "Corrigido: Guardar a build atual na biblioteca funciona com qualquer build e mostra que salvou",
-    "Autoria aparece como Astaroth213"
+    "Corrigido o erro do filtro no jogo (linha 10) com gemas transfiguradas",
+    "Sub-abas em Build, Itens e Craft; cores das gemas e selos no Mercado",
+    "Temas (Pergaminho, Noite azul, Alto contraste) e cor de destaque em Ajustes",
+    "Telas de boas-vindas, árvore em tela cheia com próximos pontos pulsando",
+    "Overlay com modo compacto de uma linha e opção de esconder na cidade"
   ],
   "exe_minimo": "2.9.0"
 }
