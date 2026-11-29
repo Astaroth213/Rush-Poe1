@@ -8,6 +8,7 @@ Assistente de leveling para a campanha do **Path of Exile 1** (Atos 1 a 10).
 - Análise de itens, comparador de upgrade, regex para vendedor e planejador de craft
 - Aviso de troca de fase da build e ascendência por labirinto
 - Overlay configurável (fonte, seções, transparência, clique atravessando)
+- Aba Mercado com preços do poe.ninja e price check de itens (em inglês ou português)
 - Cronômetro por ato, resistências, perfis por personagem
 
 ## Como instalar
@@ -30,6 +31,12 @@ Cada envio para o ramo `main` passa pelo GitHub Actions (`.github/workflows/veri
 - todos os nomes de área existem nos dados do Exile Leveling.
 
 Só se tudo passar, o GitHub copia o `main` para o ramo `liberado`. O programa (a partir da versão 2.5) baixa as atualizações desse ramo, então um erro nunca chega até ele.
+
+## Preços do mercado
+
+O workflow `.github/workflows/precos.yml` roda a cada 3 horas, consulta o poe.ninja uma vez por categoria (com pausa, identificação e ETag, como pedem as regras em poe.ninja/docs/api) e grava `precos.json` no ramo `precos`. O programa baixa esse arquivo do GitHub; os computadores dos usuários não consultam o poe.ninja.
+
+Este programa não é afiliado nem aprovado pela Grinding Gear Games.
 
 ## Atalhos
 

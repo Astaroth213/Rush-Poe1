@@ -1,10 +1,11 @@
 {
-  "version": "2.7.0",
+  "version": "2.8.0",
   "data": "2026-11-28",
   "notas": [
-    "Ajustes › Idioma: nomes de gemas, suportes e áreas em português (como no jogo), em inglês ou nos dois",
-    "Buscas (regex) do vendedor também em português",
-    "Dá para digitar o nome da gema em português na gema principal e nos suportes"
+    "Nova aba Mercado com os preços do poe.ninja da liga atual",
+    "Price check: copie um item (Ctrl+C) e veja o preço; raros abrem o trade oficial já preenchido",
+    "Itens copiados com o jogo em português funcionam no comparador e no price check",
+    "Preços do Craft preenchidos sozinhos"
   ],
-  "exe_minimo": "2.5.1"
+  "exe_minimo": "2.8.0"
 }
