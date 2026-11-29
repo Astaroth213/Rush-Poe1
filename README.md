@@ -12,10 +12,11 @@ Assistente de leveling para a campanha do **Path of Exile 1** (Atos 1 a 10).
 
 ## Como instalar
 
-1. Instale o [Node.js](https://nodejs.org) (versão LTS).
-2. Baixe este repositório (botão verde **Code → Download ZIP**) e extraia **fora do OneDrive**.
-3. Abra a pasta `projeto` e dê dois cliques em `GERAR_EXE.bat`.
-4. O programa fica em `projeto/dist/Rush PoE 1-win32-x64/Rush PoE 1.exe`.
+1. Baixe o instalador em [Releases](https://github.com/Astaroth213/Rush-Poe1/releases/latest): `Rush-PoE-1-Instalador-x.y.z.exe`.
+2. Dê dois cliques. Se o Windows mostrar "O Windows protegeu o computador", clique em **Mais informações → Executar assim mesmo** (o instalador não tem assinatura paga da Microsoft).
+3. Escolha a pasta de instalação e responda se quer o atalho na Área de Trabalho.
+
+Não precisa do Node.js. Para gerar o `.exe` à mão, use `projeto/GERAR_EXE.bat`.
 
 Depois disso, o programa se atualiza sozinho a partir deste repositório: ao abrir ele confere o arquivo `versao.json` e, se houver versão nova, baixa o `Rush_PoE1.html`.
 
