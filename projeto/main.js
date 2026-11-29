@@ -191,6 +191,20 @@ ipcMain.on('page-custom', (e) => { e.returnValue = paginaAtual() === PAGE_FILE()
 ipcMain.handle('reset-page', () => { try { fs.unlinkSync(PAGE_FILE()); } catch {} if (overlay && !overlay.isDestroyed()) overlay.loadFile(paginaAtual(), { hash: 'overlay' }); return true; });
 
 
+
+/* ---------- Filtro de itens: grava na pasta do jogo (Documentos\My Games\Path of Exile) ---------- */
+ipcMain.handle('save-filter', async (_e, nome, texto) => {
+  try {
+    if (!/^[A-Za-z0-9 _-]{1,40}$/.test(String(nome))) throw new Error('nome inválido');
+    if (typeof texto !== 'string' || texto.length < 1000 || texto.length > 8 * 1024 * 1024) throw new Error('filtro inválido');
+    const pasta = path.join(app.getPath('documents'), 'My Games', 'Path of Exile');
+    fs.mkdirSync(pasta, { recursive: true });
+    const arq = path.join(pasta, nome + '.filter');
+    fs.writeFileSync(arq, texto, 'utf8');
+    return { ok: true, path: arq };
+  } catch (err) { return { ok: false, erro: String(err.message || err) }; }
+});
+
 /* ---------- Instalar a versão nova do programa ---------- */
 const INST_URL = 'https://github.com/Astaroth213/Rush-Poe1/releases/latest/download/Rush-PoE-1-Instalador.exe';
 ipcMain.on('app-version', (e) => { e.returnValue = app.getVersion(); });

@@ -26,5 +26,6 @@ contextBridge.exposeInMainWorld('poeApp', {
   onOvCt: (cb) => ipcRenderer.on('ov-ct', (_e, v) => cb(v)),
   appVersion: () => ipcRenderer.sendSync('app-version'),
   installUpdate: () => ipcRenderer.invoke('install-update'),
+  saveFilter: (nome, texto) => ipcRenderer.invoke('save-filter', nome, texto),
   onInstProg: (cb) => { ipcRenderer.removeAllListeners('inst-prog'); ipcRenderer.on('inst-prog', (_e, d) => cb(d)); }
 });
