@@ -2,6 +2,7 @@
 !macro customInstall
   ${ifNot} ${isUpdated}
     IfSilent pular_atalho
+    IfFileExists "$DESKTOP\Rush PoE 1.lnk" pular_atalho
     MessageBox MB_YESNO|MB_ICONQUESTION "Criar um atalho do Rush PoE 1 na Área de Trabalho?" IDNO pular_atalho
       CreateShortCut "$DESKTOP\Rush PoE 1.lnk" "$INSTDIR\Rush PoE 1.exe" "" "$INSTDIR\Rush PoE 1.exe" 0
     pular_atalho:

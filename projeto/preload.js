@@ -23,5 +23,8 @@ contextBridge.exposeInMainWorld('poeApp', {
   onPageUpdated: (cb) => ipcRenderer.on('page-updated', (_e, d) => cb(d)),
   overlayOpts: (o) => ipcRenderer.invoke('overlay-opts', o),
   overlayGet: () => ipcRenderer.invoke('overlay-get'),
-  onOvCt: (cb) => ipcRenderer.on('ov-ct', (_e, v) => cb(v))
+  onOvCt: (cb) => ipcRenderer.on('ov-ct', (_e, v) => cb(v)),
+  appVersion: () => ipcRenderer.sendSync('app-version'),
+  installUpdate: () => ipcRenderer.invoke('install-update'),
+  onInstProg: (cb) => { ipcRenderer.removeAllListeners('inst-prog'); ipcRenderer.on('inst-prog', (_e, d) => cb(d)); }
 });

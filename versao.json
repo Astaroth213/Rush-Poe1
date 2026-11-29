@@ -1,12 +1,10 @@
 {
-  "version": "2.5.0",
+  "version": "2.5.1",
   "data": "2026-11-28",
   "notas": [
-    "Aviso de troca de fase da build, com o que sai e entra na árvore e nas gemas",
-    "Ascendência: os 2 pontos de cada labirinto, com lembrete no overlay",
-    "Overlay configurável: fonte, seções, transparência e clique atravessando (Ctrl+Shift+T)",
-    "Tela de novidades com o histórico das versões",
-    "Cada atualização passa por uma verificação automática no GitHub antes de chegar ao programa"
+    "Botão Procurar atualização também no topo",
+    "O programa passa a baixar e rodar o instalador novo sozinho quando precisar",
+    "Instalador com escolha de pasta e atalho na Área de Trabalho"
   ],
-  "exe_minimo": "2.5.0"
+  "exe_minimo": "2.5.1"
 }
