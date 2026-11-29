@@ -2,7 +2,7 @@
   "name": "rush-poe1",
   "productName": "Rush PoE 1",
   "version": "2.9.0",
-  "description": "Rush PoE 1 - assistente de leveling do Path of Exile 1, criado por Caio (Astaroth213)",
+  "description": "Rush PoE 1 - assistente de leveling do Path of Exile 1, criado por Astaroth213",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -12,6 +12,6 @@
     "@electron/packager": "^18.3.6",
     "electron": "^33.2.1"
   },
-  "author": "Caio (Astaroth213)",
+  "author": "Astaroth213",
   "license": "SEE LICENSE IN LICENCA.txt"
 }

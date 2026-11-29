@@ -1,6 +1,6 @@
 # Rush PoE 1
 
-Criado por **Caio (Astaroth213)**. Copyright (c) 2026. Uso pessoal gratuito; veja [LICENCA.txt](LICENCA.txt).
+Criado por **Astaroth213**. Copyright (c) 2026. Uso pessoal gratuito; veja [LICENCA.txt](LICENCA.txt).
 
 Assistente de leveling para a campanha do **Path of Exile 1** (Atos 1 a 10).
 

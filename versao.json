@@ -1,8 +1,9 @@
 {
-  "version": "2.9.1",
+  "version": "2.9.2",
   "data": "2026-11-28",
   "notas": [
-    "Autoria: Rush PoE 1 criado por Caio (Astaroth213), com licença própria (Ajustes › Sobre)"
+    "Corrigido: Guardar a build atual na biblioteca funciona com qualquer build e mostra que salvou",
+    "Autoria aparece como Astaroth213"
   ],
   "exe_minimo": "2.9.0"
 }

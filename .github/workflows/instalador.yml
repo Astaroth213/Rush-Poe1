@@ -55,7 +55,7 @@ jobs:
           V=${{ steps.ver.outputs.v }}
           ARQ=dist-instalador/Rush-PoE-1-Instalador.exe
           SHA=$(sha256sum "$ARQ" | cut -d' ' -f1)
-          NOTAS=$(node -p "'Rush PoE 1, criado por Caio (Astaroth213).\n\nO que mudou:\n'+require('../versao.json').notas.map(n=>'- '+n).join('\n')+'\n\nBaixe o arquivo Rush-PoE-1-Instalador.exe abaixo e dê dois cliques.\n\nConferência do arquivo (SHA-256): $SHA'")
+          NOTAS=$(node -p "'Rush PoE 1, criado por Astaroth213.\n\nO que mudou:\n'+require('../versao.json').notas.map(n=>'- '+n).join('\n')+'\n\nBaixe o arquivo Rush-PoE-1-Instalador.exe abaixo e dê dois cliques.\n\nConferência do arquivo (SHA-256): $SHA'")
           if gh release view "v$V" >/dev/null 2>&1; then
             gh release upload "v$V" "$ARQ" --clobber
           else

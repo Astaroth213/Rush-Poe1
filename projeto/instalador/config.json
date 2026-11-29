@@ -1,7 +1,7 @@
 {
   "appId": "com.astaroth213.rushpoe1",
   "productName": "Rush PoE 1",
-  "copyright": "Copyright (c) 2026 Caio (Astaroth213)",
+  "copyright": "Copyright (c) 2026 Astaroth213",
   "directories": {
     "output": "dist-instalador",
     "buildResources": "instalador"

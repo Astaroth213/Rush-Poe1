@@ -1,7 +1,7 @@
 Rush PoE 1
-Copyright (c) 2026 Caio (Astaroth213). Todos os direitos reservados.
+Copyright (c) 2026 Astaroth213. Todos os direitos reservados.
 
-O Rush PoE 1 é uma criação de Caio (Astaroth213): a ideia, a reunião das
+O Rush PoE 1 é uma criação de Astaroth213: a ideia, a reunião das
 funcionalidades em um único programa (rota da campanha, overlay, build do
 Path of Building, ascendência, itens, craft, mercado, price check, filtro de
 itens e builds), a organização, os textos e o código próprios deste projeto.
