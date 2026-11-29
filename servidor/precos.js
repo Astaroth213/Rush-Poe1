@@ -16,10 +16,10 @@ let pedidos = 0, iguais = 0;
 async function get(path, key) {
   const h = { 'User-Agent': UA, Accept: 'application/json' };
   const old = prev && prev.etag && prev.etag[key];
-  if (old && prev.raw && prev.raw[key]) h['If-None-Match'] = old;
+  if (old && prev.part && prev.part[key]) h['If-None-Match'] = old;
   pedidos++;
   const r = await fetch(BASE + path, { headers: h });
-  if (r.status === 304) { iguais++; etags[key] = old; return prev.raw[key]; }
+  if (r.status === 304) { iguais++; etags[key] = old; return null; }
   if (r.status === 429) throw new Error('poe.ninja pediu para esperar (429); paro aqui');
   if (!r.ok) throw new Error(path + ' -> HTTP ' + r.status);
   const e = r.headers.get('etag'); if (e) etags[key] = e;
@@ -27,7 +27,8 @@ async function get(path, key) {
 }
 const r1 = (x) => Math.round(x * 100) / 100;
 (async () => {
-  const lg = await get('leagues', 'leagues');
+  let lg = await get('leagues', 'leagues');
+  if (!lg) lg = prev.part.leagues; raw.leagues = lg;
   const ligas = (Array.isArray(lg) ? lg : []).map((l) => l.id || l.name).filter(Boolean);
   const liga = ligas[0];
   if (!liga) throw new Error('lista de ligas vazia');
@@ -37,12 +38,13 @@ const r1 = (x) => Math.round(x * 100) / 100;
     await sleep(3000);
     try {
       const d = await get('exchange/current/overview?league=' + encodeURIComponent(liga) + '&type=' + t, 'ex_' + t);
-      raw['ex_' + t] = d;
+      if (!d) { out.cat[t] = prev.part['ex_' + t]; if (t === 'Currency') out.div = prev.div; raw['ex_' + t] = out.cat[t]; console.log('igual', t); continue; }
       const names = {}; (d.items || (d.core && d.core.items) || []).forEach((i) => { names[i.id] = i.name; });
       if (d.core && d.core.items) d.core.items.forEach((i) => { names[i.id] = i.name; });
       if (t === 'Currency' && d.core && d.core.rates && d.core.rates.divine) out.div = r1(1 / d.core.rates.divine);
       out.cat[t] = (d.lines || []).filter((l) => names[l.id] && l.primaryValue > 0)
         .map((l) => [names[l.id], r1(l.primaryValue), l.sparkline && l.sparkline.totalChange != null ? Math.round(l.sparkline.totalChange) : null]);
+      raw['ex_' + t] = out.cat[t];
       console.log('ok', t, out.cat[t].length);
     } catch (e) { console.log('falhou', t, e.message); if (/429/.test(e.message)) break; }
   }
@@ -51,18 +53,20 @@ const r1 = (x) => Math.round(x * 100) / 100;
     await sleep(3000);
     try {
       const d = await get('stash/current/item/overview?league=' + encodeURIComponent(liga) + '&type=' + t, 'st_' + t);
-      raw['st_' + t] = d;
+      if (!d) { const p = prev.part['st_' + t]; if (t === 'SkillGem') out.gemas = p; else out.unicos.push(...p); raw['st_' + t] = p; console.log('igual', t); continue; }
       const L = d.lines || [];
       if (t === 'SkillGem') {
         const g = {};
         L.forEach((l) => { if (l.corrupted || !l.name || !(l.chaosValue > 0)) return; const x = g[l.name] || (g[l.name] = [l.name, Infinity, null]);
           x[1] = Math.min(x[1], l.chaosValue); if (l.gemLevel === 20 && l.gemQuality === 20) x[2] = r1(l.chaosValue); });
         out.gemas = Object.values(g).map((x) => [x[0], r1(x[1]), x[2]]);
+        raw['st_' + t] = out.gemas;
       } else {
         const u = {};
         L.forEach((l) => { if (!l.name || !(l.chaosValue > 0) || (l.links && l.links >= 5)) return; const k = l.name;
           if (!u[k] || l.chaosValue < u[k][2]) u[k] = [l.name, l.baseType || '', r1(l.chaosValue), l.sparkLine && l.sparkLine.totalChange != null ? Math.round(l.sparkLine.totalChange) : null, (l.listingCount || l.count || 0) < 5 ? 1 : 0, t]; });
         out.unicos.push(...Object.values(u));
+        raw['st_' + t] = Object.values(u);
       }
       console.log('ok', t, L.length);
     } catch (e) { console.log('falhou', t, e.message); if (/429/.test(e.message)) break; }
@@ -72,6 +76,6 @@ const r1 = (x) => Math.round(x * 100) / 100;
   if (total < 200) throw new Error('poucos preços (' + total + '); mantenho o arquivo anterior');
   fs.writeFileSync(OUT, JSON.stringify(out));
   // ETags e respostas guardadas à parte, só para a próxima coleta (o programa não baixa este arquivo)
-  fs.writeFileSync(OUT.replace(/\.json$/, '-cache.json'), JSON.stringify({ etag: etags, raw }));
+  fs.writeFileSync(OUT.replace(/\.json$/, '-cache.json'), JSON.stringify({ etag: etags, part: raw }));
   console.log('Liga', liga, '| itens', total, '| consultas', pedidos, '| sem mudança (304)', iguais, '| 1 divine =', out.div, 'chaos');
 })().catch((e) => { console.log('ERRO', e.message); process.exit(1); });
