@@ -1,10 +1,10 @@
 {
-  "version": "2.5.3",
+  "version": "2.6.0",
   "data": "2026-11-28",
   "notas": [
-    "Fases do PoB com nome de ato (Act 1, Act 2, Act 5...) seguem o ato em que você está; as de mapas só depois da campanha",
-    "Ascendência na ordem em que os pontos aparecem nas fases da build",
-    "Corrigidos textos de nós de ascendência que apareciam vazios"
+    "Interface nova com painel lateral: Corrida, Rota, Build, Itens, Craft, Ferramentas e Ajustes",
+    "Barra no topo com ato, área, nível, XP, cronômetro, atualização e Overlay",
+    "Nova aba Corrida: passo atual em destaque, progresso dos 10 atos, mapa e próximos passos"
   ],
   "exe_minimo": "2.5.1"
 }
