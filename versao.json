@@ -1,10 +1,10 @@
 {
-  "version": "2.6.0",
+  "version": "2.6.1",
   "data": "2026-11-28",
   "notas": [
-    "Interface nova com painel lateral: Corrida, Rota, Build, Itens, Craft, Ferramentas e Ajustes",
-    "Barra no topo com ato, área, nível, XP, cronômetro, atualização e Overlay",
-    "Nova aba Corrida: passo atual em destaque, progresso dos 10 atos, mapa e próximos passos"
+    "Corrigido: a build pulava para a fase de mapas (Early Maps) durante a campanha",
+    "Com o log ligado, a fase segue o ato da rota; mapas só depois de chegar em Karui Shores",
+    "O aviso de nova fase some sozinho se a fase voltar"
   ],
   "exe_minimo": "2.5.1"
 }
