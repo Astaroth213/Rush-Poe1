@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rush PoE 1</title>
-<meta name="rush-version" content="2.10.0">
+<meta name="rush-version" content="2.11.0">
 <meta name="author" content="Astaroth213">
 <meta name="copyright" content="Copyright (c) 2026 Astaroth213">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -204,6 +204,7 @@ textarea{width:100%;min-height:110px;padding:10px;border-radius:6px;border:1px s
 .cf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
 .cf label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .cf input,.cf select,.dm select{min-height:44px;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:#120f0d;color:var(--ink);font:16px "Alegreya Sans",sans-serif;width:100%}
+.meth.risk{border-color:#b8873a;background:rgba(240,195,106,.06)}
 .dm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,16em) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .dm b{display:block;font-size:15px}.dm span{font-size:13px;color:var(--mute)}
 .meth{border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:10px;background:#1a1613}
@@ -459,6 +460,11 @@ html[data-theme=contraste] .snav button[aria-pressed=true]{background:#222}html[
     <div class="igrid"><div class="card"><h2>Seus itens</h2><div id="itList"></div></div><div class="card"><h2>O que melhorar agora</h2><div id="itSug"></div></div></div>
   </section>
   <section id="secCraft" hidden>
+    <div class="card" style="margin-top:14px">
+      <h2>Planejar a partir da build</h2>
+      <p class="msg">Escolha um item da build importada (PoB). O programa lê os atributos, preenche o planejador e mostra custo, chance e riscos antes de você gastar.</p>
+      <div id="cfBuild"></div>
+    </div>
     <div class="card" style="margin-top:14px">
       <h2>Planejar um craft</h2>
       <p class="msg">Escolha o item e os atributos que você quer. O programa mostra as formas de conseguir, da mais barata para a mais cara, com a chance de cada uma.</p>
@@ -781,7 +787,7 @@ function renderB(){
 const VIEWS=["corrida","rota","build","builds","itens","craft","mercado","ferr","ajustes"];
 const setView=v=>{VIEWS.forEach(x=>{const id="sec"+x[0].toUpperCase()+x.slice(1);document.getElementById(id).hidden=v!==x;document.getElementById("v"+x[0].toUpperCase()+x.slice(1)).setAttribute("aria-pressed",v===x)});
   document.getElementById("logBar").classList.toggle("hideRun",v!=="rota");
-  st.view=v;save();if(v==="build")renderB();if(v==="itens"&&typeof renderItens==="function")renderItens();if(v==="craft"&&typeof renderCraft==="function"){renderPR();renderCraft()}
+  st.view=v;save();if(v==="build")renderB();if(v==="itens"&&typeof renderItens==="function")renderItens();if(v==="craft"&&typeof renderCraft==="function"){renderPR();renderCraft();if(typeof buildCraftHtml==="function")buildCraftHtml()}
   if(v==="corrida"&&typeof renderRun==="function")renderRun();if(v==="mercado"&&typeof renderMkt==="function")renderMkt();if(v==="builds"&&typeof renderBuilds==="function")renderBuilds();if(v==="ferr"&&typeof renderFlt==="function")renderFlt();if(v==="itens"&&typeof renderPck==="function")renderPck();if(v==="ajustes"){if(typeof renderOvSet==="function")renderOvSet();if(typeof renderTop==="function")renderTop()}
   const mn=document.querySelector(".appmain");if(mn)window.scrollTo(0,0)};
 ["corrida","builds","mercado","ferr","ajustes"].forEach(x=>document.getElementById("v"+x[0].toUpperCase()+x.slice(1)).addEventListener("click",()=>setView(x)));
@@ -1196,6 +1202,31 @@ function renderCraft(){const sel=document.getElementById("cfCls");if(!sel)return
     if(w.min==null||!tiers.some(m=>m[2]===w.min)){const ok=tiers.filter(m=>m[2]<=CF.ilvl);w.min=(ok[ok.length-1]||tiers[tiers.length-1])[2]}
     return `<div class="dm"><div><b>${esc(w.lb)}</b><span>${w.t?"Sufixo":"Prefixo"} · escolha o valor mínimo aceitável</span></div><select data-cfmin="${i}" aria-label="Valor mínimo">${tiers.map(m=>`<option value="${m[2]}" ${m[2]===w.min?"selected":""}>${esc(m[3])} — ilvl ${m[2]}${m[2]>CF.ilvl?" (ilvl alto demais)":""}</option>`).join("")}</select><button class="xbtn" data-cfrm="${i}" title="Remover">✕</button></div>`}).join("");
   saveCF();renderPlan()}
+function riskCard(W,methods,D,hasBench){const btR=D.filter(hasBench).sort((a,b)=>a.q-b.q)[0],rest=D.filter(x=>x!==btR);
+  const regal=PR.regal!=null&&PR.regal!==""?+PR.regal:null;
+  const routes=methods.filter(m=>m.p!=null&&!/^Bancada|^Comprar/.test(m.t)&&(m.full||rest.every(x=>m.covers.includes(x.g)))).map(m=>{const needB=btR&&!m.covers.includes(btR.g)&&!m.full;
+    const extra=(m.magic||/^Receita/.test(m.t))&&((needB&&rest.some(x=>x.t===btR.t))||(/^Receita/.test(m.t)&&rest.length>1))?regal:0;const cost=m.ch!=null&&extra!=null?m.ch+extra:null;return{m,cost,needB}});
+  if(!rest.length&&btR)routes.push({m:{t:"Só a bancada",p:1,n:1},cost:0,needB:true});
+  if(rest.length&&rest.length<=2&&rest.filter(x=>x.t===0).length<=1&&rest.filter(x=>x.t===1).length<=1&&!routes.some(x=>x.m.magic&&x.m.covers.length===rest.length)){const qq=rest.reduce((p,x)=>p*x.q,1),alts=Math.ceil(1/Math.max(qq,1e-12));
+    const c0=chaosCost({transmute:1,alt:alts,aug:Math.ceil(alts*0.25)}),needB=!!btR,rg=needB&&rest.some(x=>x.t===btR.t);routes.push({m:{t:"Orb of Alteration (mágico)"+(rg?" + Regal Orb":""),p:qq,n:alts,s:1+Math.log10(alts+1)},cost:c0!=null&&(regal!=null||!rg)?c0+(rg?regal:0):null,needB})}
+  routes.sort((a,b)=>a.cost!=null&&b.cost!=null?a.cost-b.cost:a.m.s-b.m.s);const r=routes[0];
+  const imp=W.filter(x=>!x.possible);
+  const warn=`<p style="color:#f0c36a"><b>⚠️ Faça por sua conta e risco.</b> Os números abaixo são estimativas teóricas feitas com os pesos de sorteio do jogo e os preços da sua liga. Craft é sorte: você pode gastar bem mais que a média, os preços mudam e o programa não garante o resultado. Compare sempre com o preço do item pronto no trade antes de começar.</p>`;
+  if(!r)return `<div class="meth risk"><h3><span>Custo e chance</span></h3>${warn}<p>Não encontrei um caminho completo para esse conjunto${imp.length?" (há atributos que não rolam nesta base/ilvl)":""}. Tente tirar um atributo ou baixar o valor mínimo.</p></div>`;
+  const p=Math.max(1e-9,Math.min(1,r.m.p)),n=r.m.n||Math.ceil(1/p);
+  const within=n2=>p>=1?1:1-Math.pow(1-p,n2),n90=p>=1?1:Math.ceil(Math.log(0.1)/Math.log(1-p));
+  const pct=x=>x>=0.995?"~100%":x<0.001?"menos de 0,1%":(x*100).toFixed(x<0.1?1:0).replace(".",",")+"%";
+  const big=v=>v>1e5?"mais de 100 mil":Math.round(v).toLocaleString("pt-BR");
+  const c90=r.cost!=null&&p<1?r.cost*n90/n:null,dv=+PR.divine||0,fC=c=>dv&&c>1000*dv?"mais de 1.000 divine (inviável)":fmtC(c),ap=v=>v>1e5?big(v):"~"+big(v);
+  const lvl=p>=1?["Garantido",0]:n<=20?["Fácil",1]:n<=150?["Médio",2]:n<=1500?["Difícil",3]:["Muito difícil",4];
+  return `<div class="meth risk"><h3><span>Custo e chance (antes de começar)</span><span class="cost c${lvl[1]}">${lvl[0]}</span></h3>${warn}
+   <p>Melhor caminho estimado: <b>${esc(r.m.t)}</b>${r.needB&&btR?` + bancada para ${esc(patt(btR.txt))}`:""}.</p>
+   <ul><li>Chance por tentativa: <b>${pct(p)}</b>${p<1?` · em média <b>${big(n)} tentativas</b>`:""}.</li>
+   ${r.cost!=null?`<li>Custo médio em teoria: <b>${fC(r.cost)||"≈ 0 chaos"}</b>${r.needB?" (mais a bancada, poucas orbs)":""}.</li>`:`<li>Preencha os preços (sub-aba Preços) para ver o custo em chaos.</li>`}
+   ${p<1?`<li>Gastando o custo médio, a chance de conseguir é de ~${pct(within(n))}. Para ter 90% de chance, conte com ${ap(n90)} tentativas${c90!=null?` (${fC(c90)})`:""}.</li>`:""}
+   ${r.cost!=null?(dv&&r.cost>1000*dv?`<li>Na prática não compensa: compre pronto no trade ou use a versão mais barata.</li>`:`<li>Se o item pronto no trade custar menos que ${fC(r.cost)}, comprar sai mais barato e sem risco.</li>`):""}</ul>
+   ${imp.length?`<p class="msg err">Fica de fora: ${imp.map(x=>esc(x.lb)).join(", ")} (não rola nesta base/ilvl).</p>`:""}
+   ${lvl[1]>=3?`<p class="msg">Esse conjunto é caro de fazer só com orbs. Jogadores costumam usar métodos avançados (fósseis, Harvest, Eldritch) ou comprar pronto. Considere baixar o valor mínimo de algum atributo.</p>`:""}</div>`}
 function renderPlan(){const out=document.getElementById("cfOut"),b=baseInfo();if(!b||!CF.want.length){out.innerHTML='<p class="empty">Escolha a base e pelo menos um atributo.</p>';return}
   const tags=b[3],il=CF.ilvl,P=pool(tags,il),Wp=P.filter(x=>x.m[0]===0).reduce((s,x)=>s+x.w,0),Ws=P.filter(x=>x.m[0]===1).reduce((s,x)=>s+x.w,0);
   const cls=b[1],isW=/Sword|Axe|Mace|Sceptre|Staff|Wand|Dagger|Claw|Bow/.test(cls);
@@ -1208,23 +1239,23 @@ function renderPlan(){const out=document.getElementById("cfOut"),b=baseInfo();if
     if(isW&&/^Adds .* (Fire|Cold|Lightning|Physical) Damage$/.test(t)&&!/Spells/.test(t)){const el=t.match(/(Fire|Cold|Lightning|Physical) Damage$/)[1];r=`Arma normal (ou mágica/rara já com esse dano) + Orb of Augmentation + ${{Fire:"Ruby",Cold:"Sapphire",Lightning:"Topaz",Physical:"Granite"}[el]} Flask. Repita para subir um tier por vez.`}
     if(cls==="Boots"&&/Movement Speed/.test(t))r="Botas normais + Quicksilver Flask + Orb of Augmentation (10%). Repita com as botas mágicas para +5% (até 30%).";
     if(/^(Wand|Sceptre|Staff|Rune Dagger)$/.test(cls)&&/increased Spell Damage/.test(t))r="Base normal + Chain Belt (Chain Belt mágico ou raro dá tier maior).";
-    if(r)methods.push({c:0,s:0,cc:{aug:1},t:`Receita de vendedor: ${patt(x.txt)}`,body:`<ol><li>Venda juntos para qualquer vendedor: ${esc(r)}</li></ol><p>Sai um item mágico. Depois dá para usar Regal Orb e completar com a bancada.</p>`,covers:[x.g]})});
+    if(r)methods.push({c:0,s:0,p:1,n:1,cc:{aug:1},t:`Receita de vendedor: ${patt(x.txt)}`,body:`<ol><li>Venda juntos para qualquer vendedor: ${esc(r)}</li></ol><p>Sai um item mágico. Depois dá para usar Regal Orb e completar com a bancada.</p>`,covers:[x.g]})});
   // bancada
   W.forEach(x=>{const bt=CR.bench.filter(m=>m[0]===x.t&&m[1]===x.g&&CR.bt[m[4]].includes(cls)).sort((a,b)=>b[2]-a[2]);if(!bt.length)return;
     const usable=bt.filter(m=>m[2]<=il),pick=usable[0]||bt[bt.length-1];
-    methods.push({c:1,s:1,t:`Bancada de criação: ${patt(x.txt)}`,body:`<ol><li>O item precisa ter um espaço livre de ${x.t?"sufixo":"prefixo"}.</li><li>Na bancada (esconderijo), aplique: <span class="modl">${esc(pick[3])}</span>${pick[2]>1?` (item nível ${pick[2]}+)`:""}.</li></ol><p>Só cabe um atributo de bancada por item. ${(()=>{const t=x.txt,k=/maximum Life|maximum Mana/.test(t)?"Life and Mana -":/ and .* Resistances/.test(t)?"Double Resistances":/all Elemental Resistances/.test(t)?"All Resistances":/Resistance/.test(t)?"Elemental Resistances":/Movement Speed/.test(t)?"Movement Speed":/Spell Damage/.test(t)?"Spell Damage":/Physical Damage/.test(t)?"Physical Damage":/Fire Damage/.test(t)?"Fire Damage":/Cold Damage/.test(t)?"Cold Damage":/Lightning Damage/.test(t)?"Lightning Damage":/Attack Speed|Cast Speed/.test(t)?"Attack, Cast":/Accuracy/.test(t)?"Accuracy":/Strength|Dexterity|Intelligence|Attributes/.test(t)?"Attributes":/Chaos/.test(t)?"Chaos Damage":"";const r=k?benchTxt(k):"";return r?" A receita é liberada em: "+esc(r)+".":" Algumas receitas da bancada já vêm liberadas; as outras aparecem em livros pelas áreas da campanha."})()}</p>`,covers:[x.g]})});
+    methods.push({c:1,s:1,p:1,n:1,t:`Bancada de criação: ${patt(x.txt)}`,body:`<ol><li>O item precisa ter um espaço livre de ${x.t?"sufixo":"prefixo"}.</li><li>Na bancada (esconderijo), aplique: <span class="modl">${esc(pick[3])}</span>${pick[2]>1?` (item nível ${pick[2]}+)`:""}.</li></ol><p>Só cabe um atributo de bancada por item. ${(()=>{const t=x.txt,k=/maximum Life|maximum Mana/.test(t)?"Life and Mana -":/ and .* Resistances/.test(t)?"Double Resistances":/all Elemental Resistances/.test(t)?"All Resistances":/Resistance/.test(t)?"Elemental Resistances":/Movement Speed/.test(t)?"Movement Speed":/Spell Damage/.test(t)?"Spell Damage":/Physical Damage/.test(t)?"Physical Damage":/Fire Damage/.test(t)?"Fire Damage":/Cold Damage/.test(t)?"Cold Damage":/Lightning Damage/.test(t)?"Lightning Damage":/Attack Speed|Cast Speed/.test(t)?"Attack, Cast":/Accuracy/.test(t)?"Accuracy":/Strength|Dexterity|Intelligence|Attributes/.test(t)?"Attributes":/Chaos/.test(t)?"Chaos Damage":"";const r=k?benchTxt(k):"";return r?" A receita é liberada em: "+esc(r)+".":" Algumas receitas da bancada já vêm liberadas; as outras aparecem em livros pelas áreas da campanha."})()}</p>`,covers:[x.g]})});
   // alteração (mágico)
   const pre=W.filter(x=>x.t===0&&x.possible),suf=W.filter(x=>x.t===1&&x.possible);
   if(pre.length<=1&&suf.length<=1&&(pre.length+suf.length)){const parts=pre.concat(suf),qq=parts.reduce((p,x)=>p*x.q,1),alts=Math.ceil(1/qq);
     const c=alts<=15?1:alts<=80?2:alts<=400?3:4;
-    methods.push({c,s:1+Math.log10(alts+1),cc:{transmute:1,alt:alts,aug:Math.ceil(alts*0.25)},t:"Orb of Alteration (item mágico)",body:`<ol><li>Item normal → Orb of Transmutation (fica mágico).</li><li>Use Orb of Alteration até aparecer ${parts.map(x=>`<span class="modl">${esc(patt(x.txt))}</span>`).join(" e ")}. Se sobrar um espaço vazio, use Orb of Augmentation antes de alterar de novo.</li><li>Opcional: Regal Orb (vira raro) e complete com a bancada.</li></ol><p>Chance estimada por tentativa: ${(qq*100).toFixed(qq<0.01?2:1)}% · em média <b>~${alts} Orbs of Alteration</b>${parts.length>1?" (pegar os dois juntos é difícil; costuma ser melhor alterar o mais raro e colocar o outro na bancada)":""}.</p>`,covers:parts.map(x=>x.g)})}
+    methods.push({c,s:1+Math.log10(alts+1),p:qq,n:alts,magic:1,cc:{transmute:1,alt:alts,aug:Math.ceil(alts*0.25)},t:"Orb of Alteration (item mágico)",body:`<ol><li>Item normal → Orb of Transmutation (fica mágico).</li><li>Use Orb of Alteration até aparecer ${parts.map(x=>`<span class="modl">${esc(patt(x.txt))}</span>`).join(" e ")}. Se sobrar um espaço vazio, use Orb of Augmentation antes de alterar de novo.</li><li>Opcional: Regal Orb (vira raro) e complete com a bancada.</li></ol><p>Chance estimada por tentativa: ${(qq*100).toFixed(qq<0.01?2:1)}% · em média <b>~${alts} Orbs of Alteration</b>${parts.length>1?" (pegar os dois juntos é difícil; costuma ser melhor alterar o mais raro e colocar o outro na bancada)":""}.</p>`,covers:parts.map(x=>x.g)})}
   // essências
   const ES=CR.ess[cls]||[];W.forEach(x=>{const es=ES.filter(e=>e[2]===x.g&&e[4]>=x.min).sort((a,b)=>a[1]-b[1]);if(!es.length)return;const e=es[0];const c=e[1]<=3?1:e[1]<=5?2:3;
     const others=W.filter(o=>o!==x&&o.possible),po=others.reduce((p,o)=>p*Math.min(1,1-Math.pow(1-o.q,2)),1),tries=others.length?Math.ceil(1/po):1;
-    methods.push({c:Math.min(4,c+(tries>30?1:0)),s:2+e[1]/3+(others.length?Math.log10(tries):0),cc:{["ess"+e[1]]:tries,scour:Math.max(0,tries-1)},t:`Essência: ${esc(e[0])}`,body:`<ol><li>Item normal (ou use Orb of Scouring) → aplique a <b>${esc(e[0])}</b>: o item vira raro com <span class="modl">${esc(e[3])}</span> garantido.</li>${others.length?`<li>Os outros atributos vêm aleatórios: repita a essência (com Scouring entre as tentativas) até aparecer o resto. Estimativa: ~${tries} tentativas.</li>`:""}<li>Complete o que faltar com a bancada.</li></ol>${es.length>1?`<p>Versões mais fortes: ${es.slice(1,3).map(z=>esc(z[0])).join(", ")}.</p>`:""}`,covers:[x.g]})});
+    methods.push({c:Math.min(4,c+(tries>30?1:0)),p:others.length?po:1,n:tries,full:1,s:2+e[1]/3+(others.length?Math.log10(tries):0),cc:{["ess"+e[1]]:tries,scour:Math.max(0,tries-1)},t:`Essência: ${esc(e[0])}`,body:`<ol><li>Item normal (ou use Orb of Scouring) → aplique a <b>${esc(e[0])}</b>: o item vira raro com <span class="modl">${esc(e[3])}</span> garantido.</li>${others.length?`<li>Os outros atributos vêm aleatórios: repita a essência (com Scouring entre as tentativas) até aparecer o resto. Estimativa: ~${tries} tentativas.</li>`:""}<li>Complete o que faltar com a bancada.</li></ol>${es.length>1?`<p>Versões mais fortes: ${es.slice(1,3).map(z=>esc(z[0])).join(", ")}.</p>`:""}`,covers:[x.g]})});
   // chaos / alquimia (raro)
   const all=W.filter(x=>x.possible);if(all.length){const pr=all.reduce((p,x)=>p*Math.min(1,1-Math.pow(1-x.q,2)),1),ch=Math.ceil(1/pr);const c=ch<=10?2:ch<=60?3:4;
-    methods.push({c,s:3+Math.log10(ch+1),cc:{alch:1,chaos:ch},t:"Chaos Orb (item raro)",body:`<ol><li>Item normal → Orb of Alchemy (fica raro).</li><li>Use Chaos Orb até aparecerem os atributos que você quer.</li></ol><p>Estimativa: <b>~${ch} Chaos Orbs</b> para ter todos juntos. Bom quando você quer vários atributos e não tem essência para nenhum.</p>`,covers:all.map(x=>x.g)})}
+    methods.push({c,s:3+Math.log10(ch+1),p:pr,n:ch,full:1,cc:{alch:1,chaos:ch},t:"Chaos Orb (item raro)",body:`<ol><li>Item normal → Orb of Alchemy (fica raro).</li><li>Use Chaos Orb até aparecerem os atributos que você quer.</li></ol><p>Estimativa: <b>~${ch} Chaos Orbs</b> para ter todos juntos. Bom quando você quer vários atributos e não tem essência para nenhum.</p>`,covers:all.map(x=>x.g)})}
   // trade
   methods.push({c:2,s:2.5,t:"Comprar pronto no trade",body:`<ol><li>No site de trade, procure ${esc(CLSPT[cls]||cls)} com: ${W.map(x=>`<span class="modl">${esc(patt(x.txt))}</span>`).join(", ")}.</li></ol><p>No leveling costuma ser o mais barato de tudo, mas o preço varia por liga e o programa não consegue consultar daqui.</p>`,covers:W.map(x=>x.g)});
   methods.forEach(m=>{m.ch=chaosCost(m.cc)});
@@ -1236,15 +1267,16 @@ function renderPlan(){const out=document.getElementById("cfOut"),b=baseInfo();if
     const fitsMagic=R.filter(x=>x.t===0).length<=1&&R.filter(x=>x.t===1).length<=1;
     if(!R.length){steps.push("Item normal ou mágico com espaço livre (pode ser qualquer base boa que você achar).")}
     else if(R.length===1&&recOf(R[0])){steps.push(recOf(R[0]).t+".")}
-    else if(fitsMagic&&R.length<=2){const qq=R.reduce((p,x)=>p*x.q,1),alts=Math.ceil(1/qq);const e=R.map(essOf).find(Boolean);
+    else if(fitsMagic&&R.length<=2){const qq=R.reduce((p,x)=>p*x.q,1),alts=Math.ceil(1/qq);const e=R.map(essOf).filter(Boolean).sort((a,b)=>(a.ch==null?1e18:a.ch)-(b.ch==null?1e18:b.ch))[0];
       if(e&&R.length===1&&alts>60)steps.push(e.t+" (garante o atributo).");
       else steps.push(`Orb of Transmutation + Orb of Alteration até sair ${R.map(x=>patt(x.txt)).join(" e ")} (~${alts} alterações).`)}
-    else{const e=R.map(essOf).find(Boolean);steps.push(e?e.t+" e repita até vir o resto (ou complete com a bancada).":"Orb of Alchemy + Chaos Orb até sair o conjunto (veja a estimativa abaixo), ou compre no trade.");note="São atributos demais para um item mágico, então o caminho fica mais caro."}
-    if(bt){if(R.length&&steps[0]&&!/Essência|Chaos/.test(steps[0]))steps.push("Regal Orb: o item vira raro e ganha mais um atributo aleatório.");steps.push(`Bancada: ${patt(bt.txt)} (precisa de espaço livre de ${bt.t?"sufixo":"prefixo"}).`)}}
+    else{const e=R.map(essOf).filter(Boolean).sort((a,b)=>(a.ch==null?1e18:a.ch)-(b.ch==null?1e18:b.ch))[0];steps.push(e?e.t+" e repita até vir o resto (ou complete com a bancada).":"Orb of Alchemy + Chaos Orb até sair o conjunto (veja a estimativa abaixo), ou compre no trade.");note="São atributos demais para um item mágico, então o caminho fica mais caro."}
+    if(bt){if(R.length&&steps[0]&&!/Essência|Chaos/.test(steps[0])&&R.some(x=>x.t===bt.t))steps.push("Regal Orb: o item vira raro e ganha mais um atributo aleatório.");steps.push(`Bancada: ${patt(bt.txt)} (precisa de espaço livre de ${bt.t?"sufixo":"prefixo"}).`)}}
   const plan=steps;
   const maxReq=Math.max(...W.map(x=>x.min||1));  out.innerHTML=`<p class="msg">Base <b>${esc(b[0])}</b> (${esc(CLSPT[cls]||cls)}), item nível ${il}. ${maxReq>il?`<span style="color:#f08a7e">Algum valor escolhido precisa de item nível ${maxReq}: procure uma base com ilvl maior.</span>`:"Todos os valores escolhidos podem rolar nesse nível de item."}</p>
    ${imp.length?`<p class="msg err">Não rola nesta base/ilvl: ${imp.map(x=>esc(x.lb)).join(", ")}.</p>`:""}
    ${plan.length?`<div class="meth best"><h3>Caminho sugerido</h3><ol>${plan.map(m=>`<li>${esc(m).replace(/^(Receita de vendedor|Essência|Bancada)/,"<b>$1</b>")}</li>`).join("")}</ol><p>${note?esc(note)+" ":""}A bancada fica por último: só cabe um atributo de bancada por item e ele precisa de espaço livre. Os outros métodos estão abaixo, do mais barato para o mais caro.</p></div>`:""}
+   ${riskCard(W,methods,D,hasBench)}
    ${methods.map(m=>`<div class="meth"><h3><span>${m.t}</span><span>${m.ch!=null?`<span class="cost c${m.c}">${fmtC(m.ch)}</span>`:costTag(m.c)}</span></h3>${m.body}</div>`).join("")}
    ${PRC.some(([k])=>k!=="chaos"&&PR[k]!=null)?"":'<p class="msg">Preencha os preços acima para ver o custo em chaos de cada método.</p>'}
    <p class="msg">As chances são estimativas com os pesos de sorteio do jogo (dados do Path of Building). Itens com influência, fósseis e Harvest ficam de fora.</p>`}
@@ -1429,7 +1461,7 @@ document.addEventListener("change",e=>{if(e.target.id==="ovCmp"){OVC.compact=e.t
 window.addEventListener("storage",e=>{if(e.key==="poeRushOv"){try{OVC=Object.assign(OVC,JSON.parse(e.newValue||"{}"))}catch(x){} if(OV)renderOv();else renderOvSet()}});
 
 /* ===== Histórico de novidades ===== */
-const CHANGELOG=[["2.10.0","29/11/2026",["Corrigido: erro do filtro no jogo (linha 10) com gemas transfiguradas como Smite of Divine Judgement","Build, Itens e Craft com sub-abas, no mesmo estilo do resto","Cores das gemas (vermelho, verde, azul) e selos coloridos no Mercado","Ajustes › Aparência: temas Pergaminho, Noite azul e Alto contraste, e cor de destaque","Telas de boas-vindas na Build e nos Itens","Árvore em tela cheia, nomes em português e próximos pontos pulsando","Overlay: modo compacto de uma linha (botão ▭) e opção de esconder na cidade"]],["2.9.2","29/11/2026",["Corrigido: Guardar a build atual na biblioteca agora funciona com qualquer build importada e mostra que salvou"]],["2.9.1","29/11/2026",["Autoria: Rush PoE 1 criado por Astaroth213, com licença própria (Ajustes › Sobre)"]],["2.9.0","29/11/2026",["Ferramentas › Filtro de itens: filtro do NeverSink com as regras da sua build (gemas, links e cores, bases de arma, botas, Quicksilver)","Nova aba Builds: busca no Maxroll, poe.ninja, Mobalytics, YouTube e Reddit, e biblioteca para guardar e trocar de build","Tradução: nomes das missões e dos pontos da árvore e da ascendência em português"]],["2.8.0","28/11/2026",["Nova aba Mercado: preços do poe.ninja da liga atual (moedas, fragmentos, essências, cartas, únicos e gemas), com busca em português","Price check: copie um item (Ctrl+C) e veja o preço; raros abrem a busca no site oficial de trade já preenchida","Itens copiados com o jogo em português agora funcionam no comparador e no price check","Preços do Craft preenchidos sozinhos com os valores do mercado"]],["2.7.0","28/11/2026",["Ajustes › Idioma: nomes de gemas, suportes e áreas em português (como no jogo), em inglês ou nos dois","Buscas (regex) do vendedor também em português","Dá para digitar o nome da gema em português na gema principal e nos suportes"]],["2.6.1","28/11/2026",["Corrigido: a build pulava para a fase de mapas (Early Maps) durante a campanha","Com o log ligado, a fase segue o ato da rota; mapas só depois de chegar em Karui Shores","O aviso de nova fase some sozinho se a fase voltar"]],["2.6.0","28/11/2026",["Interface nova com painel lateral: Corrida, Rota, Build, Itens, Craft, Ferramentas e Ajustes","Barra no topo com ato, área, nível, XP, cronômetro, atualização e Overlay","Nova aba Corrida: o passo atual em destaque, progresso dos 10 atos, mapa e próximos passos","Resistências, cronômetro e receitas foram para Ferramentas; perfil, overlay, dados e backup foram para Ajustes"]],["2.5.3","28/11/2026",["Fases do PoB com nome de ato (Act 1, Act 2, Act 5...) agora seguem o ato em que você está","Fases de mapas só entram depois da campanha","Ascendência na ordem em que os pontos aparecem nas fases da build","Corrigidos textos de nós de ascendência que apareciam vazios"]],["2.5.2","28/11/2026",["Corrigido: no programa instalado, a página parava de carregar (sumiam o passo a passo, o overlay e os botões de atualização)","Se acontecer algum erro, ele aparece num aviso vermelho no canto"]],["2.5.1","28/11/2026",["Botão Procurar atualização também no topo","O programa baixa e roda o instalador novo sozinho quando precisar","Instalador com escolha de pasta e atalho na Área de Trabalho"]],["2.5.0","28/11/2026",["Aviso de troca de fase da build (árvore e gemas)","Ascendência: o que pegar em cada labirinto, com lembrete no overlay","Overlay configurável: fonte, seções, transparência e clique atravessando (Ctrl+Shift+T)","Histórico de novidades (esta tela)","Verificação automática no GitHub antes de cada atualização"]],["2.4.0","28/11/2026",["Árvore de passivas desenhada, com os próximos pontos","Comparador com crítico, velocidade e duas mãos contra uma mão + escudo","Aviso de matar tudo ou correr"]],["2.3.0","28/11/2026",["Atualização automática pelo GitHub"]],["2.2.0","28/11/2026",["Rota detalhada área por área, traduzida","Rota conferida com os dados oficiais"]],["2.1.0","28/11/2026",["Chefes marcados sozinhos","Preços da liga no Craft"]],["2.0.0","28/11/2026",["Funciona em qualquer idioma","Perfis por personagem","Atualizar dados sem gerar o .exe"]],["1.9.0","28/11/2026",["Comparador de upgrade","Regex para o vendedor"]],["1.8.0","28/11/2026",["Aba Craft"]],["1.7.0","28/11/2026",["Aba Itens com sugestões"]],["1.6.0","28/11/2026",["Receitas, resistências, cronômetro e backup"]],["1.5.0","28/11/2026",["Todas as gemas da 3.30, inclusive transfiguradas, Vaal e Awakened"]],["1.4.0","27/11/2026",["Gema principal e plano de suportes"]],["1.3.0","27/11/2026",["Aviso de nível de área e onde pegar cada gema"]],["1.2.0","27/11/2026",["Rota automática pelo log e overlay"]]];
+const CHANGELOG=[["2.11.0","29/11/2026",["Craft › Planejar a partir da build: escolha um item do PoB e o programa preenche base, nível e atributos","Cartão de custo e chance antes de começar, com o aviso “Faça por sua conta e risco”","Chance por tentativa, custo médio em chaos/divine e quanto gastar para ter 90% de chance","Botão “Versão mais barata” para baixar os valores e ver um craft viável","Itens únicos da build mostram o preço de referência e a busca no trade"]],["2.10.0","29/11/2026",["Corrigido: erro do filtro no jogo (linha 10) com gemas transfiguradas como Smite of Divine Judgement","Build, Itens e Craft com sub-abas, no mesmo estilo do resto","Cores das gemas (vermelho, verde, azul) e selos coloridos no Mercado","Ajustes › Aparência: temas Pergaminho, Noite azul e Alto contraste, e cor de destaque","Telas de boas-vindas na Build e nos Itens","Árvore em tela cheia, nomes em português e próximos pontos pulsando","Overlay: modo compacto de uma linha (botão ▭) e opção de esconder na cidade"]],["2.9.2","29/11/2026",["Corrigido: Guardar a build atual na biblioteca agora funciona com qualquer build importada e mostra que salvou"]],["2.9.1","29/11/2026",["Autoria: Rush PoE 1 criado por Astaroth213, com licença própria (Ajustes › Sobre)"]],["2.9.0","29/11/2026",["Ferramentas › Filtro de itens: filtro do NeverSink com as regras da sua build (gemas, links e cores, bases de arma, botas, Quicksilver)","Nova aba Builds: busca no Maxroll, poe.ninja, Mobalytics, YouTube e Reddit, e biblioteca para guardar e trocar de build","Tradução: nomes das missões e dos pontos da árvore e da ascendência em português"]],["2.8.0","28/11/2026",["Nova aba Mercado: preços do poe.ninja da liga atual (moedas, fragmentos, essências, cartas, únicos e gemas), com busca em português","Price check: copie um item (Ctrl+C) e veja o preço; raros abrem a busca no site oficial de trade já preenchida","Itens copiados com o jogo em português agora funcionam no comparador e no price check","Preços do Craft preenchidos sozinhos com os valores do mercado"]],["2.7.0","28/11/2026",["Ajustes › Idioma: nomes de gemas, suportes e áreas em português (como no jogo), em inglês ou nos dois","Buscas (regex) do vendedor também em português","Dá para digitar o nome da gema em português na gema principal e nos suportes"]],["2.6.1","28/11/2026",["Corrigido: a build pulava para a fase de mapas (Early Maps) durante a campanha","Com o log ligado, a fase segue o ato da rota; mapas só depois de chegar em Karui Shores","O aviso de nova fase some sozinho se a fase voltar"]],["2.6.0","28/11/2026",["Interface nova com painel lateral: Corrida, Rota, Build, Itens, Craft, Ferramentas e Ajustes","Barra no topo com ato, área, nível, XP, cronômetro, atualização e Overlay","Nova aba Corrida: o passo atual em destaque, progresso dos 10 atos, mapa e próximos passos","Resistências, cronômetro e receitas foram para Ferramentas; perfil, overlay, dados e backup foram para Ajustes"]],["2.5.3","28/11/2026",["Fases do PoB com nome de ato (Act 1, Act 2, Act 5...) agora seguem o ato em que você está","Fases de mapas só entram depois da campanha","Ascendência na ordem em que os pontos aparecem nas fases da build","Corrigidos textos de nós de ascendência que apareciam vazios"]],["2.5.2","28/11/2026",["Corrigido: no programa instalado, a página parava de carregar (sumiam o passo a passo, o overlay e os botões de atualização)","Se acontecer algum erro, ele aparece num aviso vermelho no canto"]],["2.5.1","28/11/2026",["Botão Procurar atualização também no topo","O programa baixa e roda o instalador novo sozinho quando precisar","Instalador com escolha de pasta e atalho na Área de Trabalho"]],["2.5.0","28/11/2026",["Aviso de troca de fase da build (árvore e gemas)","Ascendência: o que pegar em cada labirinto, com lembrete no overlay","Overlay configurável: fonte, seções, transparência e clique atravessando (Ctrl+Shift+T)","Histórico de novidades (esta tela)","Verificação automática no GitHub antes de cada atualização"]],["2.4.0","28/11/2026",["Árvore de passivas desenhada, com os próximos pontos","Comparador com crítico, velocidade e duas mãos contra uma mão + escudo","Aviso de matar tudo ou correr"]],["2.3.0","28/11/2026",["Atualização automática pelo GitHub"]],["2.2.0","28/11/2026",["Rota detalhada área por área, traduzida","Rota conferida com os dados oficiais"]],["2.1.0","28/11/2026",["Chefes marcados sozinhos","Preços da liga no Craft"]],["2.0.0","28/11/2026",["Funciona em qualquer idioma","Perfis por personagem","Atualizar dados sem gerar o .exe"]],["1.9.0","28/11/2026",["Comparador de upgrade","Regex para o vendedor"]],["1.8.0","28/11/2026",["Aba Craft"]],["1.7.0","28/11/2026",["Aba Itens com sugestões"]],["1.6.0","28/11/2026",["Receitas, resistências, cronômetro e backup"]],["1.5.0","28/11/2026",["Todas as gemas da 3.30, inclusive transfiguradas, Vaal e Awakened"]],["1.4.0","27/11/2026",["Gema principal e plano de suportes"]],["1.3.0","27/11/2026",["Aviso de nível de área e onde pegar cada gema"]],["1.2.0","27/11/2026",["Rota automática pelo log e overlay"]]];
 function showChangelog(){let el=document.getElementById("chgCard");if(!el)return;if(typeof setView==="function"&&!OVX())setView("ajustes");el.hidden=false;
   el.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h2>Novidades</h2><button class="xbtn" id="chgX" title="Fechar">✕</button></div><div class="chg">${CHANGELOG.map(c=>`<div><b>Versão ${esc(c[0])}</b> <span class="src">${esc(c[1])}</span><ul>${c[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>`;
   el.scrollIntoView({block:"start"});try{localStorage.setItem("poeRushSeenVer",(document.querySelector('meta[name=rush-version]')||{}).content||"")}catch(e){}}
@@ -1863,6 +1895,102 @@ function welcomeBuild(){return `<div class="welcome"><h2>Comece importando a sua
   <p class="msg">Com a build, o programa mostra a árvore por fase, as gemas e onde pegar cada uma, a ascendência por labirinto e gera o filtro de itens.</p><div class="row"><button class="btn" id="wGoPob">Colar a build agora</button><button class="btn ghost" id="wGoBuilds">Procurar builds</button></div></div>`}
 function welcomeItens(){return `<div class="card welcome"><h2>Comece por aqui</h2><ol><li>No jogo, passe o mouse sobre um item e aperte <b>Ctrl+C</b>.</li><li>O programa lê sozinho (ou cole o texto na caixa da aba "Comparar e preço").</li><li>Ele registra o equipado, compara upgrades e mostra o preço.</li></ol></div>`}
 document.addEventListener("click",e=>{if(e.target.id==="wGoPob"){const i=document.getElementById("pobIn");if(i){i.scrollIntoView({block:"center"});i.focus()}}if(e.target.id==="wGoBuilds")setView("builds")});
+
+/* ===== Craft a partir dos itens da build (PoB) ===== */
+const CFSRC={slot:null,rep:null};
+function pobParse(t){const L=String(t||"").replace(/\r/g,"").split("\n").map(s=>s.trim());
+  const ri=L.findIndex(l=>/^Rarity:/i.test(l));const rar=ri>=0?L[ri].split(":")[1].trim().toUpperCase():"";
+  const sv=(L.find(l=>/^Selected Variant:/i.test(l))||"").split(":")[1];const selV=sv?+sv:null;
+  const ii=L.findIndex(l=>/^Implicits:\s*\d+/i.test(l));const ni=ii>=0?+L[ii].match(/\d+/)[0]:0;
+  const n1=(L[ri+1]||""),n2=(L[ri+2]||"");
+  const head=L.slice(0,ii>=0?ii:L.length);const infl=head.filter(l=>/^(Shaper|Elder|Crusader|Hunter|Redeemer|Warlord|Searing Exarch|Eater of Worlds) Item$/i.test(l)).map(l=>l.replace(/ Item$/i,""));
+  const corr=L.some(l=>/^Corrupted$/i.test(l));
+  const aff=[];head.forEach(l=>{const m=l.match(/^(Prefix|Suffix):\s*(?:\{range:([\d.]+)\})?\s*(\S+)/);if(m&&m[3]!=="None")aff.push({t:m[1]==="Prefix"?0:1,r:m[2]!=null?+m[2]:null,id:m[3]})});
+  const ex=[];(ii>=0?L.slice(ii+1+ni):[]).forEach(l=>{if(!l||/^(Corrupted|Mirrored|Unidentified|Split|Synthesised Item)$/i.test(l))return;
+    let f={crafted:false,fractured:false,mutated:false,enchant:false,custom:false},m;const tg=l.match(/^(\{[^}]*\})+/);let s=l;
+    if(tg){s=l.slice(tg[0].length);const ts=tg[0].match(/\{[^}]*\}/g);for(const x of ts){const k=x.slice(1,-1);
+      if(k==="crafted")f.crafted=true;else if(k==="fractured")f.fractured=true;else if(k==="mutated")f.mutated=true;else if(k==="custom")f.custom=true;else if(/^enchant/.test(k))f.enchant=true;
+      else if((m=k.match(/^variant:([\d,]+)/))&&selV!=null&&!m[1].split(",").map(Number).includes(selV))return}}
+    if(/\(crafted\)$/i.test(s)){f.crafted=true;s=s.replace(/\s*\(crafted\)$/i,"")}
+    ex.push(Object.assign({s:s.trim()},f))});
+  const allB=CR.bases.filter(b=>n1.includes(b[0])||n2.includes(b[0])).sort((a,b)=>b[0].length-a[0].length);
+  return {rar,name:rar==="RARE"||rar==="UNIQUE"?n1:"",baseLine:rar==="RARE"||rar==="UNIQUE"?n2:n1,base:allB[0]||null,ex,aff,infl,corr,nImpl:ni}}
+const firstNum=s=>{const m=String(s).match(/-?\d+(?:\.\d+)?/);return m?+m[0]:null};
+function tierRange(txt){const m=txt.match(/\((-?[\d.]+)-(-?[\d.]+)\)/);if(m)return[+m[1],+m[2]];const v=firstNum(txt);return v==null?null:[v,v]}
+function pickTier(tiers,v){const T=tiers.slice().sort((a,b)=>a[2]-b[2]);if(v==null)return{m:T[0],note:""};
+  const fit=T.filter(m=>{const r=tierRange(m[3]);return r&&v>=Math.min(r[0],r[1])&&v<=Math.max(r[0],r[1])});if(fit.length)return{m:fit[0],note:""};
+  const lo=T.filter(m=>{const r=tierRange(m[3]);return r&&Math.min(r[0],r[1])<=v});
+  if(lo.length){const top=lo[lo.length-1],r=tierRange(top[3]);return{m:top,note:v>Math.max(r[0],r[1])?"valor acima do maior tier (pode ser a soma de dois atributos ou de outra fonte)":""}}
+  return{m:T[0],note:""}}
+function pobToCraft(slot){const t=B.d&&B.d.items&&B.d.items[slot];if(!t)return null;const P=pobParse(t);const rep={slot,P,ok:[],bench:[],no:[],warn:[],want:[]};
+  if(!P.base){rep.warn.push("Não reconheci a base deste item na lista de craft.");return rep}
+  const tags=P.base[3],cands=CR.mods.filter(m=>wOf(m,tags)>0),byP=new Map();
+  cands.forEach(m=>{const k=patt(m[3]);if(!byP.has(k))byP.set(k,[]);byP.get(k).push(m)});
+  const want=[],seen=new Set();const ex=P.ex,L=[];
+  const addW=(tm,s,note)=>{const key=tm[0]+"|"+tm[1];if(seen.has(key))return false;seen.add(key);want.push({t:tm[0],g:tm[1],lb:label({t:tm[0],g:tm[1],x:tm[3]}),min:tm[2]});rep.ok.push({s,tier:tm[3],il:tm[2],t:tm[0],note});return true};
+  ex.forEach(x=>{
+    if(x.enchant)return rep.no.push({s:x.s,why:"encantamento (Labirinto/outros), não vem de craft comum"});
+    if(x.mutated)return rep.no.push({s:x.s,why:"atributo mutado (Foulborn), não dá para criar"});
+    if(x.custom)return rep.no.push({s:x.s,why:"atributo colocado à mão no PoB (de outra fonte, como Abyss/jóia/corrupção)"});
+    if(x.crafted){const k=patt(x.s);const bn=CR.bench.find(m=>patt(m[3])===k&&CR.bt[m[4]]&&CR.bt[m[4]].includes(P.base[1]));
+      return rep.bench.push({s:x.s,ok:!!bn,t:bn?bn[0]:null,g:bn?bn[1]:null,lvl:bn?bn[2]:null})}
+    L.push({s:x.s,k:patt(x.s),rem:firstNum(x.s),hit:false})});
+  // 1) PoB informa os grupos (Prefix:/Suffix:) → separa valores somados (ex.: vida do híbrido + vida pura)
+  const res=[];P.aff.forEach(a=>{const name=a.id.replace(/_+$/,"").replace(/\d+$/,"");const gs=[...new Set(cands.filter(m=>m[0]===a.t).map(m=>m[1]))];
+    const g=gs.find(x=>x===name)||gs.find(x=>x===name+"ance"||x===name.replace(/New$/,""))||gs.filter(x=>x.startsWith(name)).sort((p,q)=>p.length-q.length)[0];
+    if(g)res.push({a,tiers:cands.filter(m=>m[0]===a.t&&m[1]===g).sort((x,y)=>x[2]-y[2])})});
+  const partsOf=R=>R.tiers[0][3].split(" / ").map(patt),cnt={};res.forEach(R=>partsOf(R).forEach(k=>cnt[k]=(cnt[k]||0)+1));
+  res.sort((p,q)=>partsOf(q).length-partsOf(p).length);
+  res.forEach(R=>{const ps=partsOf(R);let ki=ps.findIndex(k=>cnt[k]===1&&L.some(l=>l.k===k));if(ki<0)ki=ps.findIndex(k=>L.some(l=>l.k===k));if(ki<0)return;
+    const line=L.find(l=>l.k===ps[ki]),v=line.rem,pr=m=>tierRange(m[3].split(" / ")[ki]||"");
+    const fit=R.tiers.filter(m=>{const r=pr(m);return r&&v>=Math.min(...r)-1e-6&&v<=Math.max(...r)+1e-6});
+    const tm=fit[0]||R.tiers.filter(m=>{const r=pr(m);return r&&Math.min(...r)<=v}).pop()||R.tiers[0];const r0=R.a.r!=null?R.a.r:1;
+    const shown=[];tm[3].split(" / ").forEach(p=>{const ln=L.find(l=>l.k===patt(p));if(!ln)return;const rg=tierRange(p);const part=ln.rem!==firstNum(ln.s)||cnt[patt(p)]>1;ln.hit=true;if(rg)ln.rem-=rg[0]+(rg[1]-rg[0])*r0;shown.push(ln.s+(part?" (parte)":""))});
+    addW(tm,shown.join(" / "),"")});
+  // 2) o que sobrou: pelo texto
+  for(let i=0;i<L.length;i++){const x=L[i];if(x.hit)continue;let tiers=null,used=1;
+    if(L[i+1]&&!L[i+1].hit){const k2=x.k+" / "+L[i+1].k;if(byP.has(k2)){tiers=byP.get(k2);used=2}}
+    if(!tiers)tiers=byP.get(x.k);
+    if(!tiers){rep.no.push({s:x.s,why:P.infl.length?"provavelmente de influência ("+P.infl.join(", ")+"), Eldritch ou de liga: fora do craft comum":"não rola nesta base pelo craft comum (influência, Eldritch, liga ou implícito especial)"});continue}
+    const grp={};tiers.forEach(m=>{const k=m[0]+"|"+m[1];(grp[k]=grp[k]||[]).push(m)});let best=null;
+    Object.values(grp).forEach(G=>{if(seen.has(G[0][0]+"|"+G[0][1]))return;const p=pickTier(G,x.rem);if(!best||(!p.note&&best.p.note))best={G,p}});
+    if(!best){rep.warn.push(`"${x.s}" parece somar dois atributos iguais; contei uma vez só.`);continue}
+    addW(best.p.m,used===2?x.s+" / "+L[i+1].s:x.s,best.p.note);if(used===2)L[i+1].hit=true}
+  const pre=want.filter(w=>w.t===0).length,suf=want.filter(w=>w.t===1).length;
+  const bp=rep.bench.filter(b=>b.ok&&b.t===0).length,bs=rep.bench.filter(b=>b.ok&&b.t===1).length;
+  if(pre+bp>3||suf+bs>3)rep.warn.push("Mais de 3 prefixos ou 3 sufixos: parte dos valores pode vir de outra fonte (influência, implícito ou soma).");
+  rep.want=want.slice(0,6);if(want.length>6)rep.warn.push("Só os 6 primeiros atributos entram no planejador.");
+  if(!want.length)rep.warn.push("Este item da build não tem atributos normais para planejar (pode ser um item provisório do autor). Qualquer base boa serve.");
+  rep.il=Math.max(P.base[2],...want.map(w=>w.min||1),1);
+  if(P.corr)rep.warn.push("O item da build está corrompido: o implícito/corrupção não dá para planejar.");
+  if(P.infl.length)rep.warn.push("Item com influência ("+P.infl.join(", ")+"): os atributos de influência precisam de base influenciada ou orbs especiais.");
+  return rep}
+function buildCraftHtml(){const box=document.getElementById("cfBuild");if(!box)return;const it=B.d&&B.d.items;
+  if(!it||!Object.keys(it).length){box.innerHTML='<p class="empty">Importe uma build com itens (aba Build) para ver aqui como fazer cada item dela.</p>';return}
+  box.innerHTML=SLOTS.filter(([k])=>it[k]).map(([k,n])=>{const P=pobParse(it[k]);const nm=P.rar==="UNIQUE"?P.name:(P.base?P.base[0]:P.baseLine);
+    const kind=P.rar==="UNIQUE"?"Único":P.rar==="RARE"?"Raro":P.rar==="MAGIC"?"Mágico":"Normal";
+    const btn=P.rar==="UNIQUE"?`<button class="btn ghost" data-cfuni="${k}">Preço e trade</button>`:P.base?`<button class="btn" data-cfpob="${k}">Como fazer</button>`:`<span class="msg">base não reconhecida</span>`;
+    return `<div class="dm${CFSRC.slot===k?" on":""}"><div><b>${esc(n)}: ${esc(nm)}</b><span>${kind}${P.rar!=="UNIQUE"&&P.base?" · "+P.ex.filter(x=>!x.crafted).length+" atributos":""}</span></div><span></span>${btn}</div>`}).join("")+'<div id="cfRep"></div>';
+  renderCfRep()}
+function renderCfRep(){const el=document.getElementById("cfRep");if(!el)return;const r=CFSRC.rep;if(!r){el.innerHTML="";return}
+  if(r.uni){const p=r.uni;el.innerHTML=`<div class="meth"><h3><span>${esc(p.name)}</span><span>${p.price!=null?`<span class="cost c2">${fmtC(p.price)||p.price+" chaos"}</span>`:""}</span></h3><p>Itens únicos não se criam com craft: você acha em drop ou compra. ${p.price!=null?"Preço de referência do poe.ninja na sua liga (pode variar com os atributos).":"Sem preço de referência agora (veja a aba Mercado ou o trade)."}</p><p><a href="${esc(p.url)}" target="_blank" rel="noopener">Abrir busca no trade</a></p></div>`;return}
+  const li=(a,f)=>a.length?`<ul>${a.map(f).join("")}</ul>`:"";
+  el.innerHTML=`<div class="meth"><h3><span>O que o programa entendeu do item</span></h3>
+   ${r.ok.length?`<p><b>Atributos que dá para fazer (${r.ok.length}):</b></p>`+li(r.ok,x=>`<li><span class="modl">${esc(x.s)}</span> → tier <i>${esc(x.tier)}</i> (ilvl ${x.il}, ${x.t?"sufixo":"prefixo"})${x.note?` <span style="color:#e8b86a">· ${esc(x.note)}</span>`:""}</li>`):""}
+   ${r.bench.length?`<p><b>Da bancada:</b></p>`+li(r.bench,x=>`<li><span class="modl">${esc(x.s)}</span> ${x.ok?`→ bancada (nível ${x.lvl}). Faça por último.`:"→ não achei na bancada para esta base"}</li>`):""}
+   ${r.no.length?`<p><b>Não dá para fazer pelo craft comum:</b></p>`+li(r.no,x=>`<li><span class="modl">${esc(x.s)}</span> · ${esc(x.why)}</li>`):""}
+   ${r.warn.map(w=>`<p class="msg">${esc(w)}</p>`).join("")}
+   <p class="msg">O planejador abaixo foi preenchido com a base, o ilvl e o valor mínimo de cada atributo. Você pode baixar o valor mínimo para ficar mais barato.</p>${r.want.length?`<div class="row"><button class="btn ghost" id="cfCheap">Versão mais barata (valores menores)</button><button class="btn ghost" id="cfOrig">Voltar aos valores da build</button></div>`:""}</div>`}
+cfEl.addEventListener("click",e=>{const id=e.target.id;if(id!=="cfCheap"&&id!=="cfOrig")return;const r=CFSRC.rep;if(!r||!r.want)return;
+  if(id==="cfOrig"){CF.want=r.want.map(w=>Object.assign({},w));renderCraft();return}
+  const b=baseInfo(),tags=b?b[3]:[];CF.want.forEach(w=>{const T=CR.mods.filter(m=>m[0]===w.t&&m[1]===w.g&&wOf(m,tags)>0).sort((x,y)=>x[2]-y[2]);const i=T.findIndex(m=>m[2]===w.min);if(i>0)w.min=T[Math.floor(i/2)][2]});renderCraft()});
+cfEl.addEventListener("click",e=>{const t=e.target.closest("[data-cfpob],[data-cfuni]");if(!t)return;
+  if(t.dataset.cfuni){const P=pobParse(B.d.items[t.dataset.cfuni]);const it={rar:"Unique",name:P.name,base:P.base?P.base[0]:P.baseLine,mods:[],text:""};let price=null;try{const r=priceOf(it)||priceOf(Object.assign({},it,{name:String(P.name).replace(/^Foulborn /,"")}));price=r?r.p:null}catch(x){}
+    CFSRC.slot=t.dataset.cfuni;CFSRC.rep={uni:{name:P.name,price:typeof price==="number"?price:null,url:tradeUrl(it)}};buildCraftHtml();return}
+  const r=pobToCraft(t.dataset.cfpob);if(!r)return;CFSRC.slot=t.dataset.cfpob;CFSRC.rep=r;
+  if(r.P.base){CF.cls=r.P.base[1];CF.base=r.P.base[0];CF.ilvl=Math.min(100,Math.max(r.il,CF.ilvl&&CFSRC.keepIl?CF.ilvl:0));CF.want=(r.want||[]).map(w=>Object.assign({},w));renderCraft()}
+  buildCraftHtml();const o=document.getElementById("cfOut");if(o&&o.scrollIntoView)setTimeout(()=>document.getElementById("cfRep").scrollIntoView({behavior:"smooth",block:"start"}),30)});
+buildCraftHtml();
 
 window.__rushReady=true;
 renderProf();renderDados();exeBanner();renderLang();renderLook();if(!OV){renderRd();renderOvSet();try{const v=(document.querySelector('meta[name=rush-version]')||{}).content||"",sv=localStorage.getItem("poeRushSeenVer");if(sv&&sv!==v)setTimeout(showChangelog,400);else if(!sv)localStorage.setItem("poeRushSeenVer",v)}catch(e){}}

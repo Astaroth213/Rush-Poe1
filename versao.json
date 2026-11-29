@@ -1,12 +1,11 @@
 {
-  "version": "2.10.0",
-  "data": "2026-11-28",
+  "version": "2.11.0",
+  "data": "2026-11-29",
   "notas": [
-    "Corrigido o erro do filtro no jogo (linha 10) com gemas transfiguradas",
-    "Sub-abas em Build, Itens e Craft; cores das gemas e selos no Mercado",
-    "Temas (Pergaminho, Noite azul, Alto contraste) e cor de destaque em Ajustes",
-    "Telas de boas-vindas, árvore em tela cheia com próximos pontos pulsando",
-    "Overlay com modo compacto de uma linha e opção de esconder na cidade"
+    "Craft a partir dos itens da build (PoB)",
+    "Custo e chance de sucesso antes de começar, com aviso de risco",
+    "Botão de versão mais barata do craft",
+    "Preço e trade para os únicos da build"
   ],
   "exe_minimo": "2.9.0"
 }
