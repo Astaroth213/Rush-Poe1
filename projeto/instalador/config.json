@@ -1,7 +1,7 @@
 {
   "appId": "com.astaroth213.rushpoe1",
   "productName": "Rush PoE 1",
-  "copyright": "Rush PoE 1",
+  "copyright": "Copyright (c) 2026 Caio (Astaroth213)",
   "directories": {
     "output": "dist-instalador",
     "buildResources": "instalador"
@@ -14,7 +14,8 @@
     "icon.ico",
     "package.json",
     "LICENCA-*.txt",
-    "LEIA-ME.txt"
+    "LEIA-ME.txt",
+    "LICENCA.txt"
   ],
   "win": {
     "target": [
@@ -46,6 +47,7 @@
     "runAfterFinish": true,
     "deleteAppDataOnUninstall": false,
     "artifactName": "Rush-PoE-1-Instalador.exe",
-    "uninstallDisplayName": "Rush PoE 1"
+    "uninstallDisplayName": "Rush PoE 1",
+    "license": "LICENCA.txt"
   }
 }

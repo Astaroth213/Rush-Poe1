@@ -1,0 +1,36 @@
+Rush PoE 1
+Copyright (c) 2026 Caio (Astaroth213). Todos os direitos reservados.
+
+O Rush PoE 1 é uma criação de Caio (Astaroth213): a ideia, a reunião das
+funcionalidades em um único programa (rota da campanha, overlay, build do
+Path of Building, ascendência, itens, craft, mercado, price check, filtro de
+itens e builds), a organização, os textos e o código próprios deste projeto.
+
+O QUE VOCÊ PODE FAZER
+- Baixar e usar o programa de graça, para uso pessoal.
+- Ler o código e indicar o projeto para outras pessoas, com o link oficial:
+  https://github.com/Astaroth213/Rush-Poe1
+
+O QUE PRECISA DE AUTORIZAÇÃO POR ESCRITO DO AUTOR
+- Vender, alugar ou cobrar de qualquer forma por este programa ou por versões
+  dele.
+- Distribuir cópias modificadas ou publicar o programa com outro nome ou
+  outro autor.
+- Usar o código próprio deste projeto em outro programa.
+
+PARTES DE TERCEIROS (continuam com as licenças deles, veja a pasta licencas/)
+- Exile Leveling (HeartofPhos) - licença MIT
+- Path of Building Community - licença MIT
+- NeverSink's Loot Filter - licença MIT (o filtro é baixado do GitHub dele)
+- Preços: poe.ninja (coletados pelo GitHub a cada 3 horas, conforme as regras
+  em poe.ninja/docs/api)
+- Nomes em português: dados do jogo exportados pelo RePoE e poedb.tw
+
+PATH OF EXILE
+Path of Exile, seus nomes, imagens e dados pertencem à Grinding Gear Games.
+Este programa é um projeto de fã, gratuito, e não é afiliado nem aprovado pela
+Grinding Gear Games.
+
+SEM GARANTIA
+O programa é oferecido como está, sem garantia de qualquer tipo. O autor não
+se responsabiliza por perdas ou danos decorrentes do uso.
