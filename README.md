@@ -8,6 +8,8 @@ Assistente de leveling para a campanha do **Path of Exile 1** (Atos 1 a 10).
 - Análise de itens, comparador de upgrade, regex para vendedor e planejador de craft
 - Aviso de troca de fase da build e ascendência por labirinto
 - Overlay configurável (fonte, seções, transparência, clique atravessando)
+- Filtro de itens da build (sobre o filtro do NeverSink, licença MIT)
+- Aba Builds: busca em sites de builds e biblioteca de builds
 - Aba Mercado com preços do poe.ninja e price check de itens (em inglês ou português)
 - Cronômetro por ato, resistências, perfis por personagem
 

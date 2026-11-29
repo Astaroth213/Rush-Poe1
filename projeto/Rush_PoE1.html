@@ -1445,7 +1445,7 @@ if(window.poeApp&&window.poeApp.onPageUpdated)window.poeApp.onPageUpdated(d=>{le
   document.getElementById("updReload").onclick=()=>location.reload()});
 
 /* ===== Programa (.exe) desatualizado: instalar a versão nova ===== */
-const EXE_MIN="2.8.0",REL_URL="https://github.com/Astaroth213/Rush-Poe1/releases/latest";
+const EXE_MIN="2.9.0",REL_URL="https://github.com/Astaroth213/Rush-Poe1/releases/latest";
 const cmpV=(a,b)=>{a=String(a).split(".").map(Number);b=String(b).split(".").map(Number);for(let i=0;i<3;i++)if((a[i]||0)!==(b[i]||0))return(a[i]||0)-(b[i]||0);return 0};
 function appVer(){try{return window.poeApp&&window.poeApp.appVersion?window.poeApp.appVersion():null}catch(e){return null}}
 function exeOld(){if(!window.poeApp)return false;const v=appVer();return !v||cmpV(v,EXE_MIN)<0}

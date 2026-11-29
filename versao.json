@@ -1,11 +1,10 @@
 {
-  "version": "2.8.0",
+  "version": "2.9.0",
   "data": "2026-11-28",
   "notas": [
-    "Nova aba Mercado com os preços do poe.ninja da liga atual",
-    "Price check: copie um item (Ctrl+C) e veja o preço; raros abrem o trade oficial já preenchido",
-    "Itens copiados com o jogo em português funcionam no comparador e no price check",
-    "Preços do Craft preenchidos sozinhos"
+    "Filtro de itens da sua build, sobre o filtro do NeverSink, salvo direto na pasta do jogo",
+    "Nova aba Builds: busca no Maxroll, poe.ninja, Mobalytics, YouTube e Reddit, e biblioteca de builds",
+    "Missões e pontos da árvore e da ascendência em português"
   ],
-  "exe_minimo": "2.8.0"
+  "exe_minimo": "2.9.0"
 }
