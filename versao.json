@@ -1,10 +1,10 @@
 {
-  "version": "2.5.2",
+  "version": "2.5.3",
   "data": "2026-11-28",
   "notas": [
-    "Corrigido: no programa instalado a página parava de carregar (sumiam o passo a passo, o overlay e os botões de atualização)",
-    "Botão Procurar atualização também no topo",
-    "Se acontecer algum erro, ele aparece num aviso vermelho no canto"
+    "Fases do PoB com nome de ato (Act 1, Act 2, Act 5...) seguem o ato em que você está; as de mapas só depois da campanha",
+    "Ascendência na ordem em que os pontos aparecem nas fases da build",
+    "Corrigidos textos de nós de ascendência que apareciam vazios"
   ],
   "exe_minimo": "2.5.1"
 }
