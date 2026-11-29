@@ -1,0 +1,62 @@
+name: Gerar instalador
+
+on:
+  workflow_run:
+    workflows: ["Verificar atualização"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  instalador:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: projeto
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Ver se o programa mudou de versão
+        id: ver
+        shell: bash
+        run: |
+          V=$(node -p "require('./package.json').version")
+          echo "v=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            echo "novo=nao" >> "$GITHUB_OUTPUT"
+          else
+            echo "novo=sim" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Montar o instalador
+        if: steps.ver.outputs.novo == 'sim'
+        run: |
+          npm install --no-audit --no-fund
+          npx --yes electron-builder@25 --win nsis --x64 --config instalador/config.json --publish never
+
+      - name: Publicar na página de downloads (Releases)
+        if: steps.ver.outputs.novo == 'sim'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=${{ steps.ver.outputs.v }}
+          ARQ=$(ls dist-instalador/Rush-PoE-1-Instalador-*.exe)
+          NOTAS=$(node -p "'O que mudou:\n'+require('../versao.json').notas.map(n=>'- '+n).join('\n')+'\n\nBaixe o arquivo Rush-PoE-1-Instalador-$V.exe abaixo e dê dois cliques.'")
+          if gh release view "v$V" >/dev/null 2>&1; then
+            gh release upload "v$V" "$ARQ" --clobber
+          else
+            gh release create "v$V" "$ARQ" --title "Rush PoE 1 $V" --notes "$NOTAS" --latest
+          fi

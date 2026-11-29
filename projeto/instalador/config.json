@@ -1,0 +1,39 @@
+{
+  "appId": "com.astaroth213.rushpoe1",
+  "productName": "Rush PoE 1",
+  "copyright": "Rush PoE 1",
+  "directories": { "output": "dist-instalador", "buildResources": "instalador" },
+  "files": [
+    "main.js",
+    "preload.js",
+    "updater.js",
+    "Rush_PoE1.html",
+    "icon.ico",
+    "package.json",
+    "LICENCA-*.txt",
+    "LEIA-ME.txt"
+  ],
+  "win": {
+    "target": [{ "target": "nsis", "arch": ["x64"] }],
+    "icon": "icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowElevation": true,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": false,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Rush PoE 1",
+    "installerIcon": "icon.ico",
+    "uninstallerIcon": "icon.ico",
+    "installerHeaderIcon": "icon.ico",
+    "language": "1046",
+    "installerLanguages": ["pt_BR"],
+    "include": "instalador/instalador.nsh",
+    "runAfterFinish": true,
+    "deleteAppDataOnUninstall": false,
+    "artifactName": "Rush-PoE-1-Instalador-${version}.exe",
+    "uninstallDisplayName": "Rush PoE 1"
+  }
+}
