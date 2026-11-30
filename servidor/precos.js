@@ -46,15 +46,7 @@ const r1 = (x) => Math.round(x * 100) / 100;
       out.cat[t] = (d.lines || []).filter((l) => names[l.id] && l.primaryValue > 0)
         .map((l) => [names[l.id], r1(l.primaryValue), l.sparkline && l.sparkline.totalChange != null ? Math.round(l.sparkline.totalChange) : null]);
       }
-      if (!out.cat[t].length) {
-        // Alguns tipos (ex.: Scarab) podem vir vazios no câmbio; tenta a lista de itens (1 consulta extra, só quando precisa)
-        console.log('vazio no câmbio', t, d ? 'chaves: ' + Object.keys(d).join(',') + ' linhas: ' + (d.lines || []).length : '(cache)');
-        await sleep(3000);
-        const s2 = await get('stash/current/item/overview?league=' + encodeURIComponent(liga) + '&type=' + t, 'st2_' + t);
-        const L2 = s2 ? (s2.lines || []) : ((prev && prev.part && prev.part['st2_' + t]) || []);
-        if (s2) raw['st2_' + t] = L2.map((l) => ({ name: l.name, chaosValue: l.chaosValue, sparkLine: l.sparkLine }));
-        out.cat[t] = L2.filter((l) => l.name && l.chaosValue > 0).map((l) => [l.name, r1(l.chaosValue), l.sparkLine && l.sparkLine.totalChange != null ? Math.round(l.sparkLine.totalChange) : null]);
-      }
+      // 3.30: Scarabs saíram do jogo (viraram Threads of Creation) e o poe.ninja ainda não tem preço de Threads; a categoria pode vir vazia
       raw['ex_' + t] = out.cat[t];
       console.log('ok', t, out.cat[t].length);
     } catch (e) { console.log('falhou', t, e.message); if (/429/.test(e.message)) break; }

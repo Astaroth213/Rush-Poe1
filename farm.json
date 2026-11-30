@@ -1,0 +1,442 @@
+{
+  "versao": 1,
+  "liga": "3.30 · Covens of Umbra",
+  "atualizado": "2026-11-29",
+  "fontes": [
+    "Notas oficiais da 3.29.0, 3.30.0, 3.30.0c e 3.30.0d (pathofexile.com)",
+    "Anúncio da GGG de 16/11/2026 sobre Threads e recompensas"
+  ],
+  "basico": [
+    {
+      "t": "Comece pelos mapas",
+      "d": "Depois da campanha, o Kirac em Karui Shores dá o primeiro mapa. Abra o mapa no Map Device (o aparelho ao lado dele, e depois no seu esconderijo). Cada mapa que você termina libera mais mapas no Atlas."
+    },
+    {
+      "t": "Árvore do Atlas",
+      "d": "É uma árvore de pontos só para os mapas. Na 3.30 ela começa no centro e vai até 150 pontos. No começo, gaste os pontos em UMA mecânica só (por exemplo, só Legion). Use a busca da árvore e digite o nome da mecânica para achar o grupo de pontos dela."
+    },
+    {
+      "t": "Threads (substituíram os Scarabs)",
+      "d": "Na 3.30 os Scarabs saíram do jogo. No lugar entraram as Threads of Creation: você coloca no Map Device e o mapa ganha aquela mecânica (Legion, Abyss, Ritual...). Até 8 Threads por mapa. Com 3, 6 e 8 Threads a mecânica ganha bônus, mas os monstros ficam mais fortes. Comece com 1 a 3."
+    },
+    {
+      "t": "Threads de graça (Shaped Regions)",
+      "d": "O Atlas tem 10 regiões marcadas, uma de cada tipo de Thread. Todo mapa dentro de uma região já ganha Threads daquele tipo de graça. Cumprir o objetivo da região num mapa dá +1 Thread grátis nos outros mapas dela. Se sobrarem menos de 10 regiões, o botão no centro do Atlas gera todas de novo. Farme dentro da região da mecânica que você escolheu."
+    },
+    {
+      "t": "Mate os monstros raros",
+      "d": "Na 3.30 a raridade do monstro decide o tipo de currency: monstros normais soltam pergaminhos, mágicos soltam currency comum e raros soltam a currency mais valiosa. Não pule os raros (amarelos)."
+    },
+    {
+      "t": "Onde vender",
+      "d": "Currency, fragmentos, essências, óleos, catalisadores e lifeforce: no Mercado de Moedas do jogo (Faustus, na cidade), que troca sozinho. Itens (jóias, armas, peças): pelo site de trade. O Rush mostra o preço de referência do poe.ninja."
+    },
+    {
+      "t": "Use o filtro",
+      "d": "Na aba Ferramentas, gere o filtro do Rush. Ele esconde o lixo e destaca o que vale dinheiro, então você pega menos coisa inútil e anda mais rápido."
+    }
+  ],
+  "estrategias": [
+    {
+      "id": "legion",
+      "nome": "Legion",
+      "thread": "Legion",
+      "build": 2,
+      "invest": 1,
+      "ssf": true,
+      "risco": "médio",
+      "resumo": "Um exército fica congelado no tempo. Você quebra os monstros, eles lutam, e os grandes (Sergeants e General) soltam splinters que viram emblems.",
+      "porque": "A GGG disse em 16/11 que Legion e Abyss são as mecânicas que mais dão currency bruta por hora nesta liga.",
+      "precisa": "Dano em área bom. Quanto mais rápido você quebra os monstros, mais você ganha.",
+      "atlas": [
+        "Pegue os pontos do grupo de Legion na árvore do Atlas (busque por \"Legion\").",
+        "Na 3.30 o Legion não aparece mais sozinho nos mapas: você precisa de Legion Thread ou de mapas dentro da região de Legion."
+      ],
+      "preparar": [
+        "Vá para os mapas dentro da Shaped Region de Legion (Threads grátis).",
+        "No Map Device, coloque Legion Threads. Comece com 3: com 3, 6 e 8 Threads o mapa ganha +1, +2 e +3 encontros de Legion extras."
+      ],
+      "jogar": [
+        "Ache o monólito (o relógio grande) e toque nele para começar.",
+        "Enquanto o tempo está parado, acerte o máximo de monstros congelados. Priorize os grandes (Sergeants e o General) e os baús: só eles soltam splinters.",
+        "Quando você quebra 90% do exército, o resto (inclusive baús, Sergeants e General) é liberado sozinho.",
+        "Mate tudo e pegue os splinters, que agora caem em pilhas maiores."
+      ],
+      "pegar": [
+        "Timeless Splinters (100 do mesmo tipo viram um Timeless Emblem sozinhos).",
+        "Enshrouding Crystals (caem do General nos mapas).",
+        "Currency dos monstros raros."
+      ],
+      "vender": [
+        "Junte 100 splinters e venda o Emblem: costuma render mais que splinter solto.",
+        "Splinters e Emblems vão no Mercado de Moedas.",
+        "Com um de cada Emblem dá para abrir o Domain of Timeless Conflict, que dá Timeless Jewels (venda no trade)."
+      ],
+      "itens": [
+        "Timeless Vaal Emblem",
+        "Timeless Maraketh Emblem",
+        "Timeless Eternal Emblem",
+        "Timeless Templar Emblem",
+        "Timeless Karui Emblem",
+        "Timeless Maraketh Splinter",
+        "Timeless Templar Splinter"
+      ],
+      "erros": [
+        "Gastar o tempo em monstros pequenos: eles não soltam splinter.",
+        "Colocar 8 Threads cedo demais: os monstros ficam bem mais fortes."
+      ]
+    },
+    {
+      "id": "abyss",
+      "nome": "Abyss",
+      "thread": "Abyss",
+      "build": 2,
+      "invest": 1,
+      "ssf": true,
+      "risco": "médio",
+      "resumo": "Buracos (pits) no chão sugam a alma dos monstros mortos perto deles. Quando enchem, sai uma leva de monstros do Abismo.",
+      "porque": "Junto com Legion, a GGG apontou Abyss como uma das que mais dão currency por hora nesta liga. É a única fonte de Abyssal Jewels e Stygian Vise.",
+      "precisa": "Aguentar levas grandes de monstros. Se você morre muito, o lucro cai.",
+      "atlas": [
+        "Pegue os pontos do grupo de Abyss na árvore do Atlas (busque por \"Abyss\").",
+        "Na 3.30 o Abyss não aparece mais sozinho: use Abyss Thread ou mapas da região de Abyss."
+      ],
+      "preparar": [
+        "Farme na Shaped Region de Abyss.",
+        "Coloque Abyss Threads no Map Device. Com 3, 6 e 8 Threads o mapa ganha +1, +2 e +3 pits extras."
+      ],
+      "jogar": [
+        "Os pits e as rachaduras já vêm abertos. Mate os monstros perto deles: as almas vão para o pit.",
+        "Quando o pit enche, os monstros do Abismo saem. Mate todos.",
+        "Com várias Threads pode aparecer a Consort of the Depths (um chefe menor). Ela não aparece com uma Thread só."
+      ],
+      "pegar": [
+        "Abyssal Jewels raras (vermelhas).",
+        "Stygian Vise (cinto com espaço para jóia).",
+        "Currency dos monstros raros."
+      ],
+      "vender": [
+        "Jóias com vida, resistências ou dano bom: venda no site de trade.",
+        "Jóias ruins: venda para o vendedor ou guarde para o craft."
+      ],
+      "itens": [],
+      "erros": [
+        "Deixar o pit sem matar os monstros perto: ele não enche.",
+        "Pegar toda jóia: use o filtro para pegar só as raras."
+      ]
+    },
+    {
+      "id": "harvest",
+      "nome": "Harvest",
+      "thread": null,
+      "build": 1,
+      "invest": 1,
+      "ssf": true,
+      "risco": "baixo",
+      "resumo": "Plantas sagradas aparecem no mapa. Você ativa, mata os bichos que nascem e ganha Lifeforce, que vende em quantidade ou usa no craft.",
+      "porque": "É estável e de pouco risco: o Lifeforce sempre tem comprador e também serve para o seu próprio craft (aba Craft).",
+      "precisa": "Qualquer build que limpe mapas com calma.",
+      "atlas": [
+        "Harvest é uma mecânica secundária: não tem Thread. Pegue os pontos do grupo de Harvest na árvore do Atlas (busque por \"Harvest\") para aparecer mais."
+      ],
+      "preparar": [
+        "Não precisa de Thread. Use as Threads que quiser de outra mecânica junto, se a build aguentar."
+      ],
+      "jogar": [
+        "Na 3.30 as plantas (Sacred Flora) aparecem no próprio mapa. Cada uma é de uma cor: Wild (roxa), Vivid (amarela) ou Primal (azul).",
+        "Ative a planta: nascem monstros (Sacred Fauna). Mate quase todos.",
+        "A planta solta Wisps pelo mapa. Elas deixam os monstros mais fortes e com mais recompensa.",
+        "Em mapas de nível alto pode aparecer um Sacred Specimen, que chama um chefe de Harvest."
+      ],
+      "pegar": [
+        "Lifeforce (Wild, Vivid, Primal e o raro Sacred).",
+        "Sacred Blossom."
+      ],
+      "vender": [
+        "Lifeforce vale pouco por unidade: junte milhares e venda no Mercado de Moedas.",
+        "Ou use no Horticrafting do seu esconderijo (a aba Craft calcula o reforge)."
+      ],
+      "itens": [
+        "Wild Crystallised Lifeforce",
+        "Vivid Crystallised Lifeforce",
+        "Primal Crystallised Lifeforce",
+        "Sacred Crystallised Lifeforce",
+        "Sacred Blossom"
+      ],
+      "erros": [
+        "Vender lifeforce em pouca quantidade: o preço por unidade é muito baixo.",
+        "Deixar as Wisps espalharem e não aguentar os monstros fortalecidos."
+      ]
+    },
+    {
+      "id": "essence",
+      "nome": "Essence",
+      "thread": null,
+      "build": 1,
+      "invest": 1,
+      "ssf": true,
+      "risco": "baixo",
+      "resumo": "Monstros presos em cristais carregam essências. Você liberta, mata e pega as essências.",
+      "porque": "É barato de começar, serve para qualquer build e as essências ajudam no seu craft.",
+      "precisa": "Matar um monstro raro forte por vez.",
+      "atlas": [
+        "Essence é uma mecânica secundária: pegue os pontos de Essence na árvore do Atlas (busque por \"Essence\")."
+      ],
+      "preparar": [
+        "Não precisa de Thread. Na 3.30 a quantidade de essências cresce com Atlas Drops (bônus do Atlas e do mapa)."
+      ],
+      "jogar": [
+        "Ache o monstro preso no cristal e clique para soltá-lo.",
+        "Mate o monstro: ele solta as essências que mostrava.",
+        "Opcional (avançado): usar Remnant of Corruption antes de soltar pode melhorar as essências, mas deixa o monstro mais perigoso."
+      ],
+      "pegar": [
+        "Essências Deafening e as especiais (Horror, Hysteria, Insanity, Delirium, Desolation).",
+        "Na 3.30, em mapas amarelos e vermelhos as essências fracas (Weeping, e Wailing nos vermelhos) não aparecem mais nos monstros."
+      ],
+      "vender": [
+        "Venda no Mercado de Moedas ou use no craft (a aba Craft mostra qual essência serve)."
+      ],
+      "itens": [
+        "Deafening Essence of Scorn",
+        "Deafening Essence of Zeal",
+        "Deafening Essence of Contempt",
+        "Essence of Horror",
+        "Essence of Desolation"
+      ],
+      "erros": [
+        "Usar Remnant of Corruption sem saber: o monstro fica bem mais forte."
+      ]
+    },
+    {
+      "id": "ultimatum",
+      "nome": "Ultimatum",
+      "thread": "Ultimatum",
+      "build": 2,
+      "invest": 1,
+      "ssf": true,
+      "risco": "médio",
+      "resumo": "Um desafio em rodadas com o Trialmaster. Cada rodada você escolhe uma dificuldade nova e a recompensa cresce.",
+      "porque": "Desde a 3.29 é a única fonte de Catalysts, que sempre vendem. Na 3.30 a recompensa continua melhorando depois da rodada 10.",
+      "precisa": "Build que aguente os modificadores somados. Você decide até onde ir.",
+      "atlas": [
+        "Pegue os pontos do grupo de Ultimatum na árvore do Atlas (busque por \"Ultimatum\")."
+      ],
+      "preparar": [
+        "Farme na região de Ultimatum ou use Ultimatum Threads. Com 6 e 8 Threads a recompensa já vem como se você tivesse feito uma rodada a mais."
+      ],
+      "jogar": [
+        "Fale com o Trialmaster no altar e escolha o tipo de desafio e a recompensa.",
+        "A cada rodada, escolha um modificador novo. Leia com calma e evite os que sua build não aguenta.",
+        "Depois de cada rodada você pode parar e levar a recompensa, ou continuar para aumentar. Se morrer, perde tudo daquela vez."
+      ],
+      "pegar": [
+        "Catalysts.",
+        "Currency empilhável (na 3.30 cresce com Atlas Drops)."
+      ],
+      "vender": [
+        "Catalysts no Mercado de Moedas."
+      ],
+      "itens": [
+        "Prismatic Catalyst",
+        "Tempering Catalyst",
+        "Fertile Catalyst",
+        "Abrasive Catalyst",
+        "Accelerating Catalyst"
+      ],
+      "erros": [
+        "Continuar por ganância e perder a recompensa. Pare quando os modificadores começarem a assustar."
+      ]
+    },
+    {
+      "id": "ritual",
+      "nome": "Ritual",
+      "thread": "Ritual",
+      "build": 2,
+      "invest": 1,
+      "ssf": true,
+      "risco": "médio",
+      "resumo": "Altares de sangue trazem de volta monstros que você já matou. Cada ritual dá Tribute, que você gasta para comprar itens no fim do mapa.",
+      "porque": "Os Omens que saem do Ritual podem valer muito, e você escolhe o que levar.",
+      "precisa": "Aguentar os monstros revividos dentro do círculo.",
+      "atlas": [
+        "Pegue os pontos do grupo de Ritual na árvore do Atlas (busque por \"Ritual\")."
+      ],
+      "preparar": [
+        "Use Ritual Threads ou a região de Ritual. Com 3, 6 e 8 Threads os Favours aumentam 20%, 40% e 60%.",
+        "Na 3.30, Blood-Filled Vessels só entram em mapas com Ritual Threads."
+      ],
+      "jogar": [
+        "Entre no círculo do altar para começar. Mate os monstros revividos.",
+        "Depois de um altar, os gafanhotos apontam o caminho para o próximo.",
+        "No fim, abra a janela do Ritual e compre o que vale a pena com o Tribute. Dá para adiar um item caro para aparecer de novo depois."
+      ],
+      "pegar": [
+        "Omens e os itens que você comprar com Tribute.",
+        "Ritual Splinters."
+      ],
+      "vender": [
+        "Omens no Mercado de Moedas (alguns valem muito).",
+        "Ritual Splinters juntam e viram Ritual Vessel."
+      ],
+      "itens": [
+        "Omen of Amelioration",
+        "Omen of Trichromatism",
+        "Ritual Splinter",
+        "Ritual Vessel"
+      ],
+      "erros": [
+        "Gastar Tribute em itens baratos: olhe o preço antes de comprar."
+      ]
+    },
+    {
+      "id": "expedition",
+      "nome": "Expedition",
+      "thread": "Expedition",
+      "build": 2,
+      "invest": 1,
+      "ssf": true,
+      "risco": "médio",
+      "resumo": "Você coloca explosivos em corrente e explode restos antigos (remnants) e baús enterrados. Os monstros que saem soltam artefatos para trocar com os vendedores da Expedition.",
+      "porque": "Dá para escolher o risco lendo os remnants, e os artefatos viram itens e moedas nos vendedores.",
+      "precisa": "Matar grupos que podem vir com modificadores perigosos.",
+      "atlas": [
+        "Pegue os pontos do grupo de Expedition na árvore do Atlas (busque por \"Expedition\")."
+      ],
+      "preparar": [
+        "Use Expedition Threads ou a região de Expedition. As Threads aumentam a chance de remnants com um modificador a mais."
+      ],
+      "jogar": [
+        "Ache o detonador e coloque os explosivos em linha passando pelos remnants e marcadores de baú.",
+        "Leia os remnants antes: pegue os que dão mais recompensa e fuja dos que sua build não aguenta.",
+        "Detone, mate os monstros e abra os baús."
+      ],
+      "pegar": [
+        "Artefatos (Black Scythe, Broken Circle, Exotic Coinage, Sun).",
+        "Logbooks (abrem uma Expedition maior)."
+      ],
+      "vender": [
+        "Troque artefatos nos vendedores da Expedition por itens e moedas.",
+        "Logbooks bons vendem no site de trade.",
+        "Na 3.30 a Gwennen não faz mais aposta: ela oferece um item raro por um Astragali, com opções de craft pagas em Broken Circle Artifacts."
+      ],
+      "itens": [],
+      "erros": [
+        "Detonar remnant com modificador que sua build não aguenta (por exemplo, monstros que refletem dano)."
+      ]
+    },
+    {
+      "id": "strongbox",
+      "nome": "Strongbox",
+      "thread": null,
+      "build": 1,
+      "invest": 1,
+      "ssf": true,
+      "risco": "baixo",
+      "resumo": "Baús trancados nos mapas. Ao abrir, saem monstros e, no fim, itens. Na 3.30 alguns podem soltar de 2 a 5 Threads.",
+      "porque": "Ótimo para iniciante: é simples, não precisa de Thread e ainda ajuda a juntar Threads para as outras mecânicas.",
+      "precisa": "Matar os grupos que saem do baú.",
+      "atlas": [
+        "Strongbox é uma mecânica secundária: pegue os pontos de Strongbox na árvore do Atlas (busque por \"Strongbox\")."
+      ],
+      "preparar": [
+        "Não precisa de Thread."
+      ],
+      "jogar": [
+        "Passe o mouse no baú e leia os modificadores: alguns soltam Threads, currency ou itens melhores.",
+        "Abra, mate os monstros que aparecem (na 3.30 podem vir mágicos ou raros) e pegue os itens."
+      ],
+      "pegar": [
+        "Threads (dos baús que têm esse modificador).",
+        "Currency e itens do baú."
+      ],
+      "vender": [
+        "Use as Threads nos seus mapas ou venda.",
+        "Currency no Mercado de Moedas."
+      ],
+      "itens": [],
+      "erros": [
+        "Abrir baú com modificador perigoso sem estar pronto."
+      ]
+    },
+    {
+      "id": "blight",
+      "nome": "Blight",
+      "thread": "Blight",
+      "build": 1,
+      "invest": 2,
+      "ssf": true,
+      "risco": "baixo",
+      "resumo": "Defesa de torres: você protege uma bomba central construindo torres nas estradas por onde os monstros vêm.",
+      "porque": "Serve até para builds fracas, porque quem mata são as torres. Os óleos sempre têm comprador.",
+      "precisa": "Pouca coisa: aprender onde colocar as torres.",
+      "atlas": [
+        "Pegue os pontos do grupo de Blight na árvore do Atlas (busque por \"Blight\")."
+      ],
+      "preparar": [
+        "Use Blight Threads ou a região de Blight. As Threads aumentam a chance das estradas virem mágicas ou melhores."
+      ],
+      "jogar": [
+        "Ative a bomba central. Os monstros vêm pelas estradas (lanes).",
+        "Construa e melhore torres onde as estradas se juntam perto da bomba.",
+        "No fim, abra os baús ao longo das estradas (na 3.30 a quantidade cresce com Atlas Drops)."
+      ],
+      "pegar": [
+        "Óleos (Oils).",
+        "Blighted Maps."
+      ],
+      "vender": [
+        "Óleos no Mercado de Moedas.",
+        "Blighted Maps no site de trade, ou rode você mesmo com óleos (Silver Oil no mapa dá +80% de raridade na 3.30)."
+      ],
+      "itens": [
+        "Golden Oil",
+        "Silver Oil",
+        "Opalescent Oil",
+        "Black Oil"
+      ],
+      "erros": [
+        "Espalhar torres longe da bomba: concentre perto do centro."
+      ]
+    },
+    {
+      "id": "breach",
+      "nome": "Breach",
+      "thread": "Breach",
+      "build": 2,
+      "invest": 2,
+      "ssf": true,
+      "risco": "médio",
+      "resumo": "Uma mão abre uma fenda que cresce. Você mata o máximo de monstros enquanto o círculo está aberto. Existem também Hives (colmeias) com mais monstros.",
+      "porque": "É divertido para builds rápidas, mas a GGG disse que nesta liga rende menos currency bruta que Legion e Abyss.",
+      "precisa": "Matar muito rápido e andar rápido.",
+      "atlas": [
+        "Pegue os pontos do grupo de Breach na árvore do Atlas (busque por \"Breach\")."
+      ],
+      "preparar": [
+        "Use Breach Threads ou a região de Breach. Com 3, 6 e 8 Threads há 20%, 40% e 60% mais monstros mágicos de Breach."
+      ],
+      "jogar": [
+        "Toque na mão para abrir a fenda e mate os monstros dentro do círculo.",
+        "Breaches instáveis precisam ser estabilizadas e fechadas para dar a recompensa.",
+        "Nas Hives, a última leva solta monstros raros extras (aumenta com as Threads)."
+      ],
+      "pegar": [
+        "Hiveblood e Wombgifts (usados na Genesis Tree para criar itens).",
+        "Hivebrain Gland (abre uma Hive Colony).",
+        "Currency dos monstros raros."
+      ],
+      "vender": [
+        "Hivebrain Gland e Flesh of Xesht no Mercado de Moedas.",
+        "Itens criados na Genesis Tree no site de trade."
+      ],
+      "itens": [
+        "Hivebrain Gland",
+        "Flesh of Xesht"
+      ],
+      "erros": [
+        "Esquecer de estabilizar e fechar as breaches instáveis: sem isso não tem recompensa."
+      ]
+    }
+  ]
+}

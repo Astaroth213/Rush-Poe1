@@ -1,10 +1,10 @@
 {
-  "version": "2.14.0",
+  "version": "2.15.0",
   "data": "2026-11-29",
   "notas": [
-    "Craft: implícitos Eldritch (Ember/Ichor) com chance e nível mais barato",
-    "Craft: Harvest (reforge com tipo garantido) com a melhor opção calculada",
-    "Implícitos Exarch/Eater dos itens da build entram no planejador"
+    "Nova aba Farm: estratégias da 3.30 explicadas passo a passo para iniciante",
+    "Primeiros passos: Threads, Shaped Regions, raridade e onde vender",
+    "Preços do que vale dinheiro e Minha sessão com lucro por hora"
   ],
   "exe_minimo": "2.9.0"
 }
