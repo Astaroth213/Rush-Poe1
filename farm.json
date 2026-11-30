@@ -1,10 +1,11 @@
 {
-  "versao": 1,
+  "versao": 2,
   "liga": "3.30 · Covens of Umbra",
-  "atualizado": "2026-11-29",
+  "atualizado": "2026-11-30",
   "fontes": [
     "Notas oficiais da 3.29.0, 3.30.0, 3.30.0c e 3.30.0d (pathofexile.com)",
-    "Anúncio da GGG de 16/11/2026 sobre Threads e recompensas"
+    "Anúncio da GGG de 16/11/2026 sobre Threads e recompensas",
+    "Árvore do Atlas 3.30.0c exportada pela GGG (github.com/grindinggear/atlastree-export)"
   ],
   "basico": [
     {
@@ -49,6 +50,7 @@
       "porque": "A GGG disse em 16/11 que Legion e Abyss são as mecânicas que mais dão currency bruta por hora nesta liga.",
       "precisa": "Dano em área bom. Quanto mais rápido você quebra os monstros, mais você ganha.",
       "atlas": [
+        "No mapa do Atlas acima, os pontos em dourado são os desta estratégia: 150 pontos, começando no centro. Passe o mouse em cada ponto para ler o que ele faz.",
         "Pegue os pontos do grupo de Legion na árvore do Atlas (busque por \"Legion\").",
         "Na 3.30 o Legion não aparece mais sozinho nos mapas: você precisa de Legion Thread ou de mapas dentro da região de Legion."
       ],
@@ -84,7 +86,8 @@
       "erros": [
         "Gastar o tempo em monstros pequenos: eles não soltam splinter.",
         "Colocar 8 Threads cedo demais: os monstros ficam bem mais fortes."
-      ]
+      ],
+      "atlasNodes": [57739,23769,2585,58572,24555,4321,34850,21411,58224,3795,33868,32019,48316,11214,29621,16490,44775,10368,19629,27023,10029,50511,24040,15921,64609,777,54457,51133,28873,31171,43052,43591,51014,51572,40490,41351,10431,50991,28135,60045,24007,45125,33717,60491,48524,40369,10448,41694,37420,50686,16341,34502,7540,34393,15987,63311,55454,54407,26293,24609,33757,34244,18958,37245,32029,28939,65246,35608,11963,45563,64218,63608,57123,37913,58167,10944,25273,48296,13448,28971,63460,53613,29137,39158,2929,18383,6340,6091,13284,3939,58767,40286,40327,64969,14734,50896,15263,27172,2466,23513,36137,55117,64048,53410,10884,8132,26601,38692,15967,58023,31066,50700,51123,51258,47095,12836,24979,46461,29991,27028,43714,61701,17321,16290,62099,37377,33684,28127,62796,11223,206,29605,27093,6990,59176,34946,43903,44993,31240,48107,2730,30266,42882,5338,46214,7771,17492,31498,30277,26081]
     },
     {
       "id": "abyss",
@@ -98,6 +101,7 @@
       "porque": "Junto com Legion, a GGG apontou Abyss como uma das que mais dão currency por hora nesta liga. É a única fonte de Abyssal Jewels e Stygian Vise.",
       "precisa": "Aguentar levas grandes de monstros. Se você morre muito, o lucro cai.",
       "atlas": [
+        "No mapa do Atlas acima, os pontos em dourado são os desta estratégia: 150 pontos, começando no centro. Passe o mouse em cada ponto para ler o que ele faz.",
         "Pegue os pontos do grupo de Abyss na árvore do Atlas (busque por \"Abyss\").",
         "Na 3.30 o Abyss não aparece mais sozinho: use Abyss Thread ou mapas da região de Abyss."
       ],
@@ -123,7 +127,8 @@
       "erros": [
         "Deixar o pit sem matar os monstros perto: ele não enche.",
         "Pegar toda jóia: use o filtro para pegar só as raras."
-      ]
+      ],
+      "atlasNodes": [57739,23769,2585,58572,24555,33757,43504,17167,13136,3239,4321,34850,58224,3795,60045,25148,4693,9856,37420,41694,38084,39147,14369,19675,44917,15961,57566,34,39888,21596,44775,54457,51133,31498,7771,58691,57742,59712,19806,31685,4749,1794,36900,47914,42692,39362,12807,45602,29909,57854,52079,40846,28873,40369,10448,64218,63608,57123,37913,58167,10944,25273,31171,50686,16341,34502,7540,34393,15987,63311,55454,54407,26293,24609,45563,11963,32029,28939,65246,35608,48296,13448,28971,63460,53613,29137,39158,2929,18383,6340,6091,13284,3939,58767,40286,40327,64969,14734,50896,23513,36137,55117,64048,53410,10884,8132,37245,15263,27172,18958,34244,2466,33868,32019,26601,38692,15967,58023,31066,50700,51123,51258,47095,12836,24979,46461,29991,27028,43714,61701,17321,16290,62099,37377,33684,28127,62796,11223,206,29605,27093,6990,59176,34946,43903,44993,31240,48107,2730,30266]
     },
     {
       "id": "harvest",
@@ -137,6 +142,7 @@
       "porque": "É estável e de pouco risco: o Lifeforce sempre tem comprador e também serve para o seu próprio craft (aba Craft).",
       "precisa": "Qualquer build que limpe mapas com calma.",
       "atlas": [
+        "No mapa do Atlas acima, os pontos em dourado são os desta estratégia: 150 pontos, começando no centro. Passe o mouse em cada ponto para ler o que ele faz.",
         "Harvest é uma mecânica secundária: não tem Thread. Pegue os pontos do grupo de Harvest na árvore do Atlas (busque por \"Harvest\") para aparecer mais."
       ],
       "preparar": [
@@ -166,7 +172,8 @@
       "erros": [
         "Vender lifeforce em pouca quantidade: o preço por unidade é muito baixo.",
         "Deixar as Wisps espalharem e não aguentar os monstros fortalecidos."
-      ]
+      ],
+      "atlasNodes": [64048,22125,17089,51258,51123,35217,22729,59828,40628,44945,45664,41425,28971,22844,42156,64743,50105,63234,21235,53540,58767,40286,40327,64969,14734,63460,53613,29137,50896,3939,2929,10473,34925,11226,22721,19883,21895,53175,36820,30402,16780,57123,37913,58167,10944,25273,15263,37245,32029,28939,65246,35608,18958,34244,33757,24555,4321,34850,58224,12887,3795,37420,41694,10448,40369,28873,31171,50686,16341,34502,7540,34393,15987,63311,55454,54407,26293,24609,27172,2466,18383,23513,57739,36137,55117,53410,10884,8132,11963,45563,33868,32019,26601,38692,15967,58023,6340,6091,13284,17151,56639,56860,31066,50700,58572,47095,12836,24979,46461,29991,27028,43714,61701,17321,16290,62099,37377,33684,28127,62796,11223,206,29605,27093,6990,59176,34946,43903,63608,5338,46214,17492,46865,9959,16298,44993,31240,48107,2730,30266,7771,31498,42882,30277,54012,16735,26081,38465,55997,23246]
     },
     {
       "id": "essence",
@@ -180,6 +187,7 @@
       "porque": "É barato de começar, serve para qualquer build e as essências ajudam no seu craft.",
       "precisa": "Matar um monstro raro forte por vez.",
       "atlas": [
+        "No mapa do Atlas acima, os pontos em dourado são os desta estratégia: 150 pontos, começando no centro. Passe o mouse em cada ponto para ler o que ele faz.",
         "Essence é uma mecânica secundária: pegue os pontos de Essence na árvore do Atlas (busque por \"Essence\")."
       ],
       "preparar": [
@@ -206,7 +214,8 @@
       ],
       "erros": [
         "Usar Remnant of Corruption sem saber: o monstro fica bem mais forte."
-      ]
+      ],
+      "atlasNodes": [36137,50905,45442,929,9419,2466,34244,18958,37245,32029,5828,19964,62184,55696,11963,45563,64218,48296,48502,33193,17158,40027,61220,42692,47914,51133,54457,25152,18976,45755,58439,3280,58711,44775,3795,58224,53581,13534,51965,41332,50917,26310,52648,56429,34811,42092,28873,40369,2075,55173,25778,51458,57336,11021,44937,37357,49528,41728,3483,53192,59781,63608,57123,37913,58167,10944,25273,10448,41694,37420,31171,50686,34850,16341,34502,7540,34393,33757,24555,15987,63311,55454,54407,26293,24609,28939,65246,35608,13448,28971,63460,53613,29137,2929,18383,6340,6091,13284,3939,58767,40286,40327,64969,14734,50896,15263,27172,23513,57739,55117,64048,53410,10884,8132,33868,32019,26601,38692,15967,58023,4321,31066,50700,58572,51123,51258,47095,12836,24979,46461,29991,27028,43714,61701,17321,16290,62099,37377,33684,28127,62796,11223,206,29605,27093,6990,59176,34946,43903,42882]
     },
     {
       "id": "ultimatum",
@@ -220,6 +229,7 @@
       "porque": "Desde a 3.29 é a única fonte de Catalysts, que sempre vendem. Na 3.30 a recompensa continua melhorando depois da rodada 10.",
       "precisa": "Build que aguente os modificadores somados. Você decide até onde ir.",
       "atlas": [
+        "No mapa do Atlas acima, os pontos em dourado são os desta estratégia: 150 pontos, começando no centro. Passe o mouse em cada ponto para ler o que ele faz.",
         "Pegue os pontos do grupo de Ultimatum na árvore do Atlas (busque por \"Ultimatum\")."
       ],
       "preparar": [
@@ -246,7 +256,8 @@
       ],
       "erros": [
         "Continuar por ganância e perder a recompensa. Pare quando os modificadores começarem a assustar."
-      ]
+      ],
+      "atlasNodes": [10884,35537,29579,28127,46461,24979,64263,54296,64502,24699,8033,47363,54568,57699,57365,23416,23190,27377,6990,27093,47052,14362,49444,23009,37131,14734,64969,55450,30256,11343,46281,58671,26437,53740,48280,17856,27981,40327,40286,58767,3939,47190,33913,35346,9473,6087,17685,41540,38764,50896,61701,17321,31066,63311,55454,54407,26293,24609,15987,24555,4321,34850,16341,34502,7540,34393,58224,3795,37420,41694,10448,40369,28873,31171,50686,33757,34244,18958,37245,32029,28939,65246,35608,11963,45563,64218,63608,57123,37913,58167,10944,25273,48296,13448,28971,63460,53613,29137,39158,2929,15263,27172,2466,12836,18383,23513,57739,36137,55117,64048,53410,8132,16290,62099,29991,27028,43714,47095,51123,37377,33684,33868,32019,26601,38692,15967,58023,6340,6091,13284,62796,50700,58572,51258,59176,34946,43903,11223,206,29605,44993,31240,48107,2730,30266,42882,5338,46214,7771,17492]
     },
     {
       "id": "ritual",
@@ -260,6 +271,7 @@
       "porque": "Os Omens que saem do Ritual podem valer muito, e você escolhe o que levar.",
       "precisa": "Aguentar os monstros revividos dentro do círculo.",
       "atlas": [
+        "No mapa do Atlas acima, os pontos em dourado são os desta estratégia: 150 pontos, começando no centro. Passe o mouse em cada ponto para ler o que ele faz.",
         "Pegue os pontos do grupo de Ritual na árvore do Atlas (busque por \"Ritual\")."
       ],
       "preparar": [
@@ -287,7 +299,8 @@
       ],
       "erros": [
         "Gastar Tribute em itens baratos: olhe o preço antes de comprar."
-      ]
+      ],
+      "atlasNodes": [8132,47222,10321,43714,12836,29991,27028,50646,48917,6447,62796,53540,58767,40286,19102,46815,55858,62801,60539,9109,24280,12483,13540,26174,44335,62167,13284,6091,6340,19266,18168,1481,36701,5240,55574,58081,17785,18383,63460,28971,51596,12422,52197,45611,23466,53261,11915,20866,64088,44844,31320,11313,57957,36998,18642,1670,40327,64969,14734,53613,29137,13448,48296,41728,3483,53192,59781,64218,63608,57123,37913,58167,10944,25273,50896,3939,2929,42692,47914,51133,28873,40369,10448,41694,37420,31171,50686,45563,11963,32029,28939,65246,35608,3795,58224,34850,16341,34502,7540,34393,4321,24555,15987,63311,55454,54407,26293,24609,23513,57739,36137,55117,64048,53410,10884,37245,15263,27172,18958,24979,46461,47095,51123,34244,33757,2466,61701,17321,16290,62099,31066,37377,33684,28127,33868,32019,26601,38692,15967,58023,50700,58572,51258,11223,206,29605,42156,17151,56639,56860]
     },
     {
       "id": "expedition",
@@ -301,6 +314,7 @@
       "porque": "Dá para escolher o risco lendo os remnants, e os artefatos viram itens e moedas nos vendedores.",
       "precisa": "Matar grupos que podem vir com modificadores perigosos.",
       "atlas": [
+        "No mapa do Atlas acima, os pontos em dourado são os desta estratégia: 150 pontos, começando no centro. Passe o mouse em cada ponto para ler o que ele faz.",
         "Pegue os pontos do grupo de Expedition na árvore do Atlas (busque por \"Expedition\")."
       ],
       "preparar": [
@@ -323,7 +337,8 @@
       "itens": [],
       "erros": [
         "Detonar remnant com modificador que sua build não aguenta (por exemplo, monstros que refletem dano)."
-      ]
+      ],
+      "atlasNodes": [23513,62029,51626,50700,63311,15987,45119,46126,1148,55454,29231,19489,45655,15832,35073,21055,8038,15967,38692,36451,41228,41832,26662,26601,32019,33868,50686,55886,40164,5384,14744,85,60730,45136,1850,36870,25075,25525,50739,53468,19540,302,4655,60101,1980,42848,37420,41694,10448,40369,28873,54407,26293,24609,58023,31171,24555,4321,34850,16341,34502,7540,34393,33757,34244,18958,37245,32029,28939,65246,35608,11963,45563,64218,63608,57123,37913,58167,10944,25273,48296,13448,28971,63460,53613,29137,39158,2929,18383,6340,6091,13284,3939,58767,40286,40327,64969,14734,50896,15263,27172,2466,57739,36137,55117,64048,53410,10884,8132,58224,31066,58572,51123,51258,47095,12836,24979,46461,29991,27028,43714,61701,17321,16290,62099,37377,33684,28127,62796,11223,206,29605,27093,6990,59176,34946,43903,44993,31240,48107,2730,30266,42882,5338,46214,7771,17492,31498,30277,26081]
     },
     {
       "id": "strongbox",
@@ -337,6 +352,7 @@
       "porque": "Ótimo para iniciante: é simples, não precisa de Thread e ainda ajuda a juntar Threads para as outras mecânicas.",
       "precisa": "Matar os grupos que saem do baú.",
       "atlas": [
+        "No mapa do Atlas acima, os pontos em dourado são os desta estratégia: 150 pontos, começando no centro. Passe o mouse em cada ponto para ler o que ele faz.",
         "Strongbox é uma mecânica secundária: pegue os pontos de Strongbox na árvore do Atlas (busque por \"Strongbox\")."
       ],
       "preparar": [
@@ -357,7 +373,8 @@
       "itens": [],
       "erros": [
         "Abrir baú com modificador perigoso sem estar pronto."
-      ]
+      ],
+      "atlasNodes": [10884,35537,29579,13373,60117,28127,46461,24699,8033,44048,34841,22597,22220,44063,52217,63738,39979,6990,27093,50441,50678,11738,22247,64855,39139,42882,12341,20440,2552,27721,53328,16180,51429,21499,15938,20321,61701,17321,62099,32470,42682,4908,17301,37633,20866,11915,53540,58767,5533,37873,9556,52315,49337,49816,40754,40286,40327,64969,14734,50896,3939,31066,63311,55454,54407,26293,24609,15987,24555,4321,34850,16341,34502,7540,34393,58224,3795,37420,41694,10448,40369,28873,31171,50686,33757,34244,18958,37245,32029,28939,65246,35608,11963,45563,64218,63608,57123,37913,58167,10944,25273,48296,13448,28971,63460,53613,29137,39158,2929,15263,27172,2466,18383,23513,57739,36137,55117,64048,53410,8132,16290,37377,33684,24979,12836,29991,27028,43714,47095,51123,33868,32019,26601,38692,15967,58023,6340,6091,13284,62796,50700,58572,51258,59176,34946,43903,11223,206,29605,5338]
     },
     {
       "id": "blight",
@@ -371,6 +388,7 @@
       "porque": "Serve até para builds fracas, porque quem mata são as torres. Os óleos sempre têm comprador.",
       "precisa": "Pouca coisa: aprender onde colocar as torres.",
       "atlas": [
+        "No mapa do Atlas acima, os pontos em dourado são os desta estratégia: 150 pontos, começando no centro. Passe o mouse em cada ponto para ler o que ele faz.",
         "Pegue os pontos do grupo de Blight na árvore do Atlas (busque por \"Blight\")."
       ],
       "preparar": [
@@ -397,7 +415,8 @@
       ],
       "erros": [
         "Espalhar torres longe da bomba: concentre perto do centro."
-      ]
+      ],
+      "atlasNodes": [36137,50905,45442,2466,34244,27860,14206,42451,30480,30763,27085,56552,23878,22164,4003,57182,51133,47914,42692,64218,64819,9277,35330,50361,16392,63608,5338,42521,59998,16917,35017,28480,59522,8522,4936,723,6686,48296,13448,63757,54176,21538,29810,18958,51896,26996,45492,51487,8887,64318,28873,31171,40490,41351,10431,50991,57123,37913,58167,10944,25273,40369,10448,41694,37420,50686,28971,10473,34925,11226,50843,58007,62435,39276,63460,53613,29137,2929,33757,24555,15987,63311,55454,54407,26293,24609,4321,34850,16341,34502,7540,34393,37245,32029,28939,65246,35608,18383,6340,6091,13284,3939,58767,40286,40327,64969,14734,50896,15263,27172,45563,23513,57739,55117,64048,53410,10884,8132,11963,33868,32019,26601,38692,15967,58023,58224,31066,50700,58572,51123,51258,47095,12836,24979,46461,29991,27028,43714,61701,17321,16290,62099,37377,33684,28127,62796,11223,206,29605,42882]
     },
     {
       "id": "breach",
@@ -411,6 +430,7 @@
       "porque": "É divertido para builds rápidas, mas a GGG disse que nesta liga rende menos currency bruta que Legion e Abyss.",
       "precisa": "Matar muito rápido e andar rápido.",
       "atlas": [
+        "No mapa do Atlas acima, os pontos em dourado são os desta estratégia: 150 pontos, começando no centro. Passe o mouse em cada ponto para ler o que ele faz.",
         "Pegue os pontos do grupo de Breach na árvore do Atlas (busque por \"Breach\")."
       ],
       "preparar": [
@@ -436,7 +456,8 @@
       ],
       "erros": [
         "Esquecer de estabilizar e fechar as breaches instáveis: sem isso não tem recompensa."
-      ]
+      ],
+      "atlasNodes": [64048,22125,17089,51258,51123,47095,25259,43387,10399,38684,35217,22729,41425,28971,13448,25923,65535,40832,22844,41796,28017,26468,54214,32559,58635,29726,63460,18383,6340,53284,61993,14837,27459,19729,48364,469,10295,14402,26907,63789,26924,41591,40852,21096,48296,64218,16780,30402,2328,11045,16822,3204,22689,28834,14287,57123,37913,58167,10944,25273,53613,29137,2929,42156,53540,58767,40286,40327,64969,14734,50896,3939,42692,47914,51133,28873,40369,10448,41694,37420,31171,50686,45563,11963,32029,28939,65246,35608,3795,58224,34850,16341,34502,7540,34393,4321,24555,15987,63311,55454,54407,26293,24609,23513,57739,36137,55117,53410,10884,8132,37245,15263,27172,18958,6091,13284,12836,24979,46461,29991,27028,43714,34244,33757,2466,61701,17321,16290,62099,31066,37377,33684,28127,33868,32019,26601,38692,15967,58023,17151,56639,56860,62796,50700,58572,11223,206,29605,63608,42882]
     }
   ]
 }
