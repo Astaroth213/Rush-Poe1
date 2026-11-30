@@ -1,10 +1,10 @@
 {
-  "version": "2.13.0",
+  "version": "2.14.0",
   "data": "2026-11-29",
   "notas": [
-    "Craft: escolha a versão da build (conjuntos de itens do PoB) e monte aos poucos",
-    "Progresso com “Já tenho” por peça e selo “muda” nos upgrades",
-    "Botão Comprar com a busca no trade de cada peça"
+    "Craft: implícitos Eldritch (Ember/Ichor) com chance e nível mais barato",
+    "Craft: Harvest (reforge com tipo garantido) com a melhor opção calculada",
+    "Implícitos Exarch/Eater dos itens da build entram no planejador"
   ],
   "exe_minimo": "2.9.0"
 }
