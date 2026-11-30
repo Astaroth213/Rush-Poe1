@@ -38,12 +38,23 @@ const r1 = (x) => Math.round(x * 100) / 100;
     await sleep(3000);
     try {
       const d = await get('exchange/current/overview?league=' + encodeURIComponent(liga) + '&type=' + t, 'ex_' + t);
-      if (!d) { out.cat[t] = prev.part['ex_' + t]; if (t === 'Currency') out.div = prev.div; raw['ex_' + t] = out.cat[t]; console.log('igual', t); continue; }
+      if (!d) { out.cat[t] = prev.part['ex_' + t] || []; if (t === 'Currency') out.div = prev.div; raw['ex_' + t] = out.cat[t]; console.log('igual', t); if (out.cat[t].length) continue; }
+      else {
       const names = {}; (d.items || (d.core && d.core.items) || []).forEach((i) => { names[i.id] = i.name; });
       if (d.core && d.core.items) d.core.items.forEach((i) => { names[i.id] = i.name; });
       if (t === 'Currency' && d.core && d.core.rates && d.core.rates.divine) out.div = r1(1 / d.core.rates.divine);
       out.cat[t] = (d.lines || []).filter((l) => names[l.id] && l.primaryValue > 0)
         .map((l) => [names[l.id], r1(l.primaryValue), l.sparkline && l.sparkline.totalChange != null ? Math.round(l.sparkline.totalChange) : null]);
+      }
+      if (!out.cat[t].length) {
+        // Alguns tipos (ex.: Scarab) podem vir vazios no câmbio; tenta a lista de itens (1 consulta extra, só quando precisa)
+        console.log('vazio no câmbio', t, d ? 'chaves: ' + Object.keys(d).join(',') + ' linhas: ' + (d.lines || []).length : '(cache)');
+        await sleep(3000);
+        const s2 = await get('stash/current/item/overview?league=' + encodeURIComponent(liga) + '&type=' + t, 'st2_' + t);
+        const L2 = s2 ? (s2.lines || []) : ((prev && prev.part && prev.part['st2_' + t]) || []);
+        if (s2) raw['st2_' + t] = L2.map((l) => ({ name: l.name, chaosValue: l.chaosValue, sparkLine: l.sparkLine }));
+        out.cat[t] = L2.filter((l) => l.name && l.chaosValue > 0).map((l) => [l.name, r1(l.chaosValue), l.sparkLine && l.sparkLine.totalChange != null ? Math.round(l.sparkLine.totalChange) : null]);
+      }
       raw['ex_' + t] = out.cat[t];
       console.log('ok', t, out.cat[t].length);
     } catch (e) { console.log('falhou', t, e.message); if (/429/.test(e.message)) break; }
