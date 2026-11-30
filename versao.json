@@ -1,10 +1,10 @@
 {
-  "version": "2.15.0",
-  "data": "2026-11-29",
+  "version": "2.16.0",
+  "data": "2026-11-30",
   "notas": [
-    "Nova aba Farm: estratégias da 3.30 explicadas passo a passo para iniciante",
-    "Primeiros passos: Threads, Shaped Regions, raridade e onde vender",
-    "Preços do que vale dinheiro e Minha sessão com lucro por hora"
+    "Farm: mapas contados sozinho pelo log e sessão no overlay",
+    "Craft: Melhorar um item seu (Ctrl+C no jogo)",
+    "Craft: Veiled, Beastcraft (Imprint) e Recombinator"
   ],
   "exe_minimo": "2.9.0"
 }

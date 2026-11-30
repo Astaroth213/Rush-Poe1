@@ -51,14 +51,18 @@ const r1 = (x) => Math.round(x * 100) / 100;
       console.log('ok', t, out.cat[t].length);
     } catch (e) { console.log('falhou', t, e.message); if (/429/.test(e.message)) break; }
   }
-  const ST = ['UniqueWeapon', 'UniqueArmour', 'UniqueAccessory', 'UniqueFlask', 'UniqueJewel', 'SkillGem'];
+  const ST = ['UniqueWeapon', 'UniqueArmour', 'UniqueAccessory', 'UniqueFlask', 'UniqueJewel', 'SkillGem', 'Beast'];
   for (const t of ST) {
     await sleep(3000);
     try {
       const d = await get('stash/current/item/overview?league=' + encodeURIComponent(liga) + '&type=' + t, 'st_' + t);
-      if (!d) { const p = prev.part['st_' + t]; if (t === 'SkillGem') out.gemas = p; else out.unicos.push(...p); raw['st_' + t] = p; console.log('igual', t); continue; }
+      if (!d) { const p = prev.part['st_' + t] || []; if (t === 'SkillGem') out.gemas = p; else if (t === 'Beast') out.cat.Beast = p; else out.unicos.push(...p); raw['st_' + t] = p; console.log('igual', t); continue; }
       const L = d.lines || [];
-      if (t === 'SkillGem') {
+      if (t === 'Beast') {
+        // Bestas para Beastcraft (aba Craft do Rush)
+        out.cat.Beast = L.filter((l) => l.name && l.chaosValue > 0).map((l) => [l.name, r1(l.chaosValue), l.sparkLine && l.sparkLine.totalChange != null ? Math.round(l.sparkLine.totalChange) : null]);
+        raw['st_' + t] = out.cat.Beast;
+      } else if (t === 'SkillGem') {
         const g = {};
         L.forEach((l) => { if (l.corrupted || !l.name || !(l.chaosValue > 0)) return; const x = g[l.name] || (g[l.name] = [l.name, Infinity, null]);
           x[1] = Math.min(x[1], l.chaosValue); if (l.gemLevel === 20 && l.gemQuality === 20) x[2] = r1(l.chaosValue); });

@@ -36,7 +36,7 @@ const CANDIDATOS = [
 ];
 const RE_AREA = /\] : You have entered (.+?)\.\s*$/;
 const RE_LEVEL = /\] : (.+?) \(([^)]+)\) (?:is now level|.*?n[ií]vel|.*?niveau|.*?Stufe|.*?nivel) (\d+)/i;
-const RE_GEN = /Generating level (\d+) area "([^"]+)"/;
+const RE_GEN = /Generating level (\d+) area "([^"]+)"(?: with seed (\d+))?/;
 
 let logPath = '', pos = 0, resto = '', timer = null;
 const status = () => ({ type: 'status', ok: !!logPath, path: logPath });
@@ -52,7 +52,7 @@ function lerTrecho(p, inicio, fim) {
 
 function processarLinha(l) {
   let m;
-  if ((m = l.match(RE_GEN))) enviar('log', { type: 'gen', level: +m[1], id: m[2] });
+  if ((m = l.match(RE_GEN))) enviar('log', { type: 'gen', level: +m[1], id: m[2], seed: m[3] ? +m[3] : null });
   else if ((m = l.match(RE_AREA))) enviar('log', { type: 'area', name: m[1] });
   else if ((m = l.match(RE_LEVEL))) enviar('log', { type: 'level', char: m[1], cls: m[2], level: +m[3] });
 }

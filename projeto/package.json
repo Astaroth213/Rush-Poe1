@@ -1,7 +1,7 @@
 {
   "name": "rush-poe1",
   "productName": "Rush PoE 1",
-  "version": "2.9.0",
+  "version": "2.10.0",
   "description": "Rush PoE 1 - assistente de leveling do Path of Exile 1, criado por Astaroth213",
   "main": "main.js",
   "scripts": {
